@@ -1,0 +1,519 @@
+---
+title: "AE 13: more Pokemon"
+---
+
+Today we’ll explore the question "Are taller Pokémon speedier than shorter Pokémon?"
+
+# Packages
+
+```{r}
+#| label: load-packages
+#| message: false
+
+library(tidyverse)
+library(tidymodels)
+```
+
+# Data
+
+The data for this application exercise was originally gathered using the [**Complete Pokémon Dataset**](https://www.kaggle.com/datasets/rounakbanik/pokemon) from Kaggle. 
+
+First, let's load the data:
+
+```{r}
+#| label: load-data
+#| message: false
+
+pokemon <- read_csv("data/pokemon.csv")
+```
+
+We are interested in whether a Pokémon's height (measured in *log* meters) can predict its speed (how fast it is), so let's add that new variable:
+
+```{r}
+pokemon <- pokemon |>
+  mutate(log_height = log(height_m))
+
+glimpse(pokemon)
+```
+
+Furthermore, let's isolate a small sub-sample of the data. Later on, we can increase the sample size and see how that affects the results:
+
+```{r}
+
+set.seed(8675309)
+
+n <- 5
+
+pokemon_subsample <- pokemon |>
+  slice_sample(n = n)
+
+
+glimpse(pokemon_subsample)
+```
+
+# Point estimation (two ways!)
+
+Estimate the simple linear regression using the old syntax we learned:
+
+```{r}
+speed_height_fit <- linear_reg() |>
+  fit(speed ~ log_height, pokemon_subsample)
+
+tidy(speed_height_fit)
+```
+
+Do it using the new syntax:
+
+```{r}
+observed_fit <- pokemon_subsample |>
+  specify(speed ~ log_height) |>
+  fit()
+
+observed_fit
+```
+
+We see that we get exactly the same point estimates. 
+
+# Interval estimation (two ways!)
+
+We want to understand how the predictor `log_height` and the response `speed` are related, and we are doing so through the lens of a simple linear regression model:
+
+$$
+speed = \beta_0+\beta_1\log(height) + \varepsilon.
+$$
+
+Our goal is to use data to learn about the slope parameter $\beta_1$, because that is the parameter that teaches us about the relationship. We know how to compute a point estimate for the unknown parameters:
+
+$$
+\widehat{speed} = 70.35+12.23\times\log(height).
+$$
+
+That's our *best guess* at the slope based on $n=5$ data points, which is not a lot. Now we want to go deeper and investigate how reliable that guess is. To do this, we will compute a *range* or *interval* where we believe the true slope is likely to live. If this range is wide, then uncertainty is high and the data have not taught us very much. If the range is narrow, then uncertainty is low and the data are telling a clearer story.
+
+To construct a *confidence interval*, we have to approximate. And we approximate in one of two ways: either we simulate and then construct our interval using the quantiles of a histogram, or we appeal to the central limit theorem and construct out interval using the quantiles of a bell curve. Both of these techniques are approximations that can perform poorly in small samples, but they get better and better (and generally agree more and more) as the sample size grows. Let's see all of that in action.
+
+## simulation + histogram
+
+We already know how to do this with the *bootstrap*:
+
+```{r}
+set.seed(12345)
+
+bstrap_fits <- pokemon_subsample |>
+  specify(speed ~ log_height) |>
+  generate(reps = 1000, type = "bootstrap") |> 
+  fit() |>
+  filter(term == "log_height") |>
+  ungroup()
+```
+
+This gives a histogram approximation to the sampling distribution of the slope estimate:
+
+```{r}
+#| warning: false
+#| message: false
+ggplot(bstrap_fits, aes(x = estimate)) + 
+  geom_histogram(col = "lightblue", fill = "lightblue")
+```
+
+We performed a healthy number of simulations (`reps = 1000`) but the histogram nevertheless looks rather choppy because the underlying sample size (n = 5) is so small. As such, there are only so many ways we can resample these data with replacement and get a unique estimate. That's a limitation of this approximation scheme in small samples.
+
+Based on this histogram, we can construct a confidence interval. This is a range that swallows up the middle $100\times (1-\alpha)\%$ of the distribution we simulated. A straightforward way to do this is with quantiles, just like a box plot. On a box plot, the 25% quantiles and the 75% quantile have the middle 50% of the distribution between them. So if you want, for example, the middle 95%, that can be found between the 2.5% quantile and the 97.5% quantile, like so:
+
+
+```{r}
+ci <- bstrap_fits |>
+  summarize(
+    lower_ci = quantile(estimate, 0.025, na.rm = TRUE),
+    upper_ci = quantile(estimate, 0.975, na.rm = TRUE)
+  )
+
+ci
+```
+
+So, based on our small dataset, we are 95% confident that the "true" slope is somewhere between -6.54 and 31.07. That's a pretty wide range! So our evidence right now is not super strong.
+
+To visualize the confidence interval, we can add vertical lines to the histogram plot:
+
+```{r}
+#| warning: false
+#| message: false
+
+sim_lower <- ci |> pull(lower_ci)
+sim_upper <- ci |> pull(upper_ci)
+
+ggplot(bstrap_fits, aes(x = estimate)) + 
+  geom_histogram(col = "lightblue", fill = "lightblue") +
+  geom_vline(xintercept = c(sim_lower, sim_upper), col = "blue")
+```
+
+
+## bell curve
+
+The central limit theorem is a mathematical fact which promises that if the sample size $n$ is large enough (whatever *that* means), then the sampling distribution of our estimate will behave like a normal distribution (a bell curve). A bell curve has two features: a mean (where is it centered) and a standard deviation (how spread out is it). These two features need to be approximated from the data, and R calculates them for us in the usual tidy table:
+
+```{r}
+tidy(speed_height_fit)
+```
+
+We can use the good ol' point estimate as the center of our bell curve, and then the spread is given by something called the *standard error*, which we'll worry about in more detail later.
+
+Here's what the bell curve approximation looks like side-by-side with the bootstrap approximation from before:
+
+```{r}
+#| warning: false
+#| message: false
+b1 <- tidy(speed_height_fit) |>
+  filter(term == "log_height") |>
+  pull(estimate)
+
+SE <- tidy(speed_height_fit) |>
+  filter(term == "log_height") |>
+  pull(std.error)
+
+ggplot(bstrap_fits, aes(x = estimate)) + 
+  geom_histogram(aes(y = after_stat(density)), col = "lightblue", fill = "lightblue") +
+  stat_function(
+    fun = dnorm,
+    args = list(mean = b1, sd = SE),
+    col = "red"
+  )
+```
+
+We see that they're not too dissimilar: centered in roughly the same spot, similar spread. But the interval you get from the normal approximation is definitely not identical:
+
+```{r}
+norm_lower <- qnorm(0.025, mean = b1, sd = SE)
+norm_upper <- qnorm(0.975, mean = b1, sd = SE)
+
+c(norm_lower, norm_upper)
+```
+
+This interval is much narrower, and noticeably does not include 0. Here is everything side-by-side on the picture:
+
+```{r}
+#| warning: false
+#| message: false
+ggplot(bstrap_fits, aes(x = estimate)) + 
+  geom_histogram(aes(y = after_stat(density)), col = "lightblue", fill = "lightblue") +
+  stat_function(
+    fun = dnorm,
+    args = list(mean = b1, sd = SE),
+    col = "red"
+  ) + 
+  geom_vline(xintercept = c(sim_lower, sim_upper), col = "blue") + 
+  geom_vline(xintercept = c(norm_lower, norm_upper), color = "red")
+```
+
+Both of these methods are approximations, and with such a small sample size, I would have a healthy skepticism about both of them. But we see that they can give genuinely different answers.
+
+# Hypothesis testing (two ways!)
+
+Now let's get down to brass tacks. Is there a (linear) relationship between height and speed or not? In other words, which of these two statements is true?
+
+$$
+\begin{aligned}
+H_0&:\beta_1=0\\
+H_A&:\beta_1\neq 0.
+\end{aligned}
+$$
+
+If the first statement is true, then there is no linear relationship. No correlation, in other words. If the second statement is true, then there is *some* relationship. We have all of our work ahead of us to investigate the strength and direction of that relationship and what it all means, but that's for another day.
+
+In order to evaluate the strength of the evidence in favor of either hypothesis, we want to compute a $p$-value. This will quantify how compatible our observed data are with the null hypothesis $H_0$. Just like a confidence interval, a $p$-value is something we must approximate, and we have two options: simulation + histogram or CLT + bell curve. 
+
+## simulation + histogram
+
+In this case, we use permutation to simulate the null distribution. This describes how our estimates would behave in a world where the null hypothesis were in fact true:
+
+```{r}
+#| warning: false
+#| message: false
+set.seed(24601)
+
+null_dist <- pokemon_subsample |>
+  specify(speed ~ log_height) |>
+  hypothesize(null = "independence") |>
+  generate(reps = 1000, type = "permute") |>
+  fit() |>
+  filter(term == "log_height") |>
+  ungroup()
+
+ggplot(null_dist, aes(x = estimate)) + 
+  geom_histogram(aes(y = after_stat(density)), col = "lightblue", fill = "lightblue") + 
+  geom_vline(xintercept = b1, color = "orange") +
+  geom_vline(xintercept = -b1, color = "orange", linetype = "dotted")
+```
+
+Again, it looks kinda funky here because we're not going off a large sample size, so there are only so many unique ways to permute. 
+
+
+The vertical lines represent $\pm b_1$. We want to know how compatible the observed estimate is with the null hypothesis, and we quantify this by measuring how far out the estimate is in the tails of the null distribution. If the estimate is far in the tails, then the null and the data are incompatible and we discard the null. If the estimate is not far in the tails, then the null and the data may be compatible and we cannot rule the null out. In the picture above, we're teetering in the middle, so we have to get more precise:
+
+```{r}
+null_dist |>
+  mutate(
+    more_extreme = abs(estimate) >= abs(b1)
+  ) |>
+  count(more_extreme) |>
+  mutate(
+    prop = n / sum(n)
+  )
+```
+
+
+So, according to this approximation, if the null were true there about a 10.8% chance of observing a slope estimate as or more extreme than the one we actually observed. So...now what? Do we consider that small enough that we reject the null? Probably not. Typical thresholds for concluding an hypothesis test are 1% or 5%, sometimes 10%. We're above all of those, so we *fail to reject* the null. Evidence is insufficient to rule out the possibility that $\beta_1=0$. With the data we have, that could be true. 
+
+
+
+
+
+## bell curve
+
+Alternatively, we could approximate the null distribution with a bell curve centered at zero:
+
+```{r}
+#| warning: false
+#| message: false
+ggplot(null_dist, aes(x = estimate)) + 
+  geom_histogram(aes(y = after_stat(density)), col = "lightblue", fill = "lightblue") +
+  stat_function(
+    fun = dnorm,
+    args = list(mean = 0, sd = SE),
+    col = "blue"
+  ) + 
+  geom_vline(xintercept = b1, color = "orange") +
+  geom_vline(xintercept = -b1, color = "orange", linetype = "dotted")
+```
+
+Because a bell curve is symmetric about its mean, to compute the $p$-value, we just have to compute the probability of being more extreme than the point estimate in one direction, and then we double it:
+
+
+```{r}
+pval <- 2 * pnorm(-abs(b1), mean = 0, sd = SE)
+
+pval
+```
+
+For our small sample size, a different approximation gives a meaningfully different $p$-value that is below a 5% discernibility threshold. Spooky!
+
+# Increasing the sample size to n = 10
+
+If you redo everything above with a larger sample size, here's how things change.
+
+## intervals
+
+```{r}
+#| echo: false
+#| warning: false
+#| message: false
+set.seed(8675309)
+
+n <- 10
+
+pokemon_subsample <- pokemon |>
+  slice_sample(n = n)
+
+speed_height_fit <- linear_reg() |>
+  fit(speed ~ log_height, pokemon_subsample)
+
+b1 <- tidy(speed_height_fit) |>
+  filter(term == "log_height") |>
+  pull(estimate)
+
+SE <- tidy(speed_height_fit) |>
+  filter(term == "log_height") |>
+  pull(std.error)
+
+set.seed(12345)
+
+bstrap_fits <- pokemon_subsample |>
+  specify(speed ~ log_height) |>
+  generate(reps = 1000, type = "bootstrap") |> 
+  fit() |>
+  filter(term == "log_height") |>
+  ungroup()
+
+ci <- bstrap_fits |>
+  summarize(
+    lower_ci = quantile(estimate, 0.025, na.rm = TRUE),
+    upper_ci = quantile(estimate, 0.975, na.rm = TRUE)
+  )
+
+sim_lower <- ci |> pull(lower_ci) |> unname()
+sim_upper <- ci |> pull(upper_ci) |> unname()
+
+norm_lower <- qnorm(0.025, mean = b1, sd = SE)
+norm_upper <- qnorm(0.975, mean = b1, sd = SE)
+
+ggplot(bstrap_fits, aes(x = estimate)) + 
+  geom_histogram(aes(y = after_stat(density)), col = "lightblue", fill = "lightblue") +
+  stat_function(
+    fun = dnorm,
+    args = list(mean = b1, sd = SE),
+    col = "red"
+  ) + 
+  geom_vline(xintercept = c(sim_lower, sim_upper), col = "blue") + 
+  geom_vline(xintercept = c(norm_lower, norm_upper), color = "red")
+```
+
+```{r}
+c(sim_lower, sim_upper)
+c(norm_lower, norm_upper)
+```
+
+The intervals are still fairly wide, and they still contain zero, but now the two approximations are basically in agreement. 
+
+## tests
+
+```{r}
+#| echo: false
+#| warning: false
+#| message: false
+
+set.seed(24601)
+
+observed_fit <- pokemon_subsample |>
+  specify(speed ~ log_height) |>
+  fit()
+
+null_dist <- pokemon_subsample |>
+  specify(speed ~ log_height) |>
+  hypothesize(null = "independence") |>
+  generate(reps = 1000, type = "permute") |>
+  fit()
+
+null_dist |>
+  filter(term == "log_height") |>
+  ggplot(aes(x = estimate)) + 
+  geom_histogram(aes(y = after_stat(density)), col = "lightblue", fill = "lightblue") +
+  stat_function(
+    fun = dnorm,
+    args = list(mean = 0, sd = SE),
+    col = "blue"
+  ) + 
+  geom_vline(xintercept = b1, color = "orange") +
+  geom_vline(xintercept = -b1, color = "orange", linetype = "dotted")
+```
+
+```{r}
+# simulation-based p-value
+null_dist |>
+  get_p_value(obs_stat = observed_fit, direction = "two sided")
+
+# CLT-based p-value
+2 * pnorm(-abs(b1), mean = 0, sd = SE)
+```
+
+
+Now these are pretty similar.
+
+# Increasing the sample size to n = 100
+
+If we increase the sample size even more, we see that the two approximations are in further agreement, and furthermore the substantive conclusions change. The intervals shrink, and the p-values get smaller. With this much data, we can now confidently reject the null hypothesis.
+
+## intervals
+
+```{r}
+#| echo: false
+#| warning: false
+#| message: false
+set.seed(8675309)
+
+n <- 100
+
+pokemon_subsample <- pokemon |>
+  slice_sample(n = n)
+
+speed_height_fit <- linear_reg() |>
+  fit(speed ~ log_height, pokemon_subsample)
+
+b1 <- tidy(speed_height_fit) |>
+  filter(term == "log_height") |>
+  pull(estimate)
+
+SE <- tidy(speed_height_fit) |>
+  filter(term == "log_height") |>
+  pull(std.error)
+
+set.seed(12345)
+
+bstrap_fits <- pokemon_subsample |>
+  specify(speed ~ log_height) |>
+  generate(reps = 1000, type = "bootstrap") |> 
+  fit() |>
+  filter(term == "log_height") |>
+  ungroup()
+
+ci <- bstrap_fits |>
+  summarize(
+    lower_ci = quantile(estimate, 0.025, na.rm = TRUE),
+    upper_ci = quantile(estimate, 0.975, na.rm = TRUE)
+  )
+
+sim_lower <- ci |> pull(lower_ci) |> unname()
+sim_upper <- ci |> pull(upper_ci) |> unname()
+
+norm_lower <- qnorm(0.025, mean = b1, sd = SE)
+norm_upper <- qnorm(0.975, mean = b1, sd = SE)
+
+ggplot(bstrap_fits, aes(x = estimate)) + 
+  geom_histogram(aes(y = after_stat(density)), col = "lightblue", fill = "lightblue") +
+  stat_function(
+    fun = dnorm,
+    args = list(mean = b1, sd = SE),
+    col = "red"
+  ) + 
+  geom_vline(xintercept = c(sim_lower, sim_upper), col = "blue") + 
+  geom_vline(xintercept = c(norm_lower, norm_upper), color = "red")
+```
+
+```{r}
+c(sim_lower, sim_upper)
+c(norm_lower, norm_upper)
+```
+
+The intervals are still fairly wide, and they still contain zero, but now the two approximations are basically in agreement. 
+
+## tests
+
+```{r}
+#| echo: false
+#| warning: false
+#| message: false
+
+set.seed(24601)
+
+observed_fit <- pokemon_subsample |>
+  specify(speed ~ log_height) |>
+  fit()
+
+null_dist <- pokemon_subsample |>
+  specify(speed ~ log_height) |>
+  hypothesize(null = "independence") |>
+  generate(reps = 1000, type = "permute") |>
+  fit()
+
+null_dist |>
+  filter(term == "log_height") |>
+  ggplot(aes(x = estimate)) + 
+  geom_histogram(aes(y = after_stat(density)), col = "lightblue", fill = "lightblue") +
+  stat_function(
+    fun = dnorm,
+    args = list(mean = 0, sd = SE),
+    col = "blue"
+  ) + 
+  geom_vline(xintercept = b1, color = "orange") +
+  geom_vline(xintercept = -b1, color = "orange", linetype = "dotted")
+```
+
+```{r}
+#| warning: false
+#| message: false
+# simulation-based p-value
+null_dist |>
+  get_p_value(obs_stat = observed_fit, direction = "two sided")
+
+# CLT-based p-value
+2 * pnorm(-abs(b1), mean = 0, sd = SE)
+```
