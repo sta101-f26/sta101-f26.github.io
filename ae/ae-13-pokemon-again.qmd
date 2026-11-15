@@ -410,7 +410,7 @@ Now these are pretty similar.
 
 # Increasing the sample size to n = 100
 
-If we increase the sample size even more, we see that the two approximations are in further agreement, and furthermore the substantive conclusions change. The intervals shrink, and the p-values get smaller. With this much data, we can now confidently reject the null hypothesis.
+If we increase the sample size even more, we see that the two approximations are in further agreement, and the substantive conclusions change. The intervals shrink, and the p-values get smaller. With this much data, we can now confidently reject the null hypothesis.
 
 ## intervals
 
