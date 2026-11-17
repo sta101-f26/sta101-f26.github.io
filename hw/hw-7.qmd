@@ -1,0 +1,117 @@
+---
+title: Homework 7
+subtitle: "Due: Tuesday November 24 at 3 PM"
+bibliography: references.bib
+---
+
+
+
+```{r}
+#| echo: false
+#| message: false
+library(tidyverse)
+library(tidymodels)
+```
+
+We will be working again with data from The Stanford University Heart Transplant Study [@turnbull1974]:
+
+```{r}
+#| label: load-glimpse-data
+#| message: false
+
+heart_transplant <- read_csv("data/heart-transplant.csv")
+glimpse(heart_transplant)
+```
+
+The data dictionary is as follows:
+
+| Variable   | Description                                                                                                                                             |
+|-------------------|-----------------------------------------------------|
+| id         | ID number of the patient                                                                                                                                |
+| outcome    | Survival status with levels `alive` and `deceased`                                                                                                      |
+| transplant | Transplant group with levels `control` (did not receive a transplant) and `treatment` (received a transplant)                                           |
+| age        | Age of the patient at the beginning of the study                                                                                                        |
+| survtime   | Number of days patients were alive after the date they were determined to be a candidate for a heart transplant until the termination date of the study |
+| acceptyear | Year of acceptance as a heart transplant candidate                                                                                                      |
+| prior      | Whether or not the patient had prior surgery with levels `yes` and `no`                                                                                 |
+| wait       | Waiting time for transplant      
+
+
+Using these data, we want to know how getting a transplant relates to survival times.
+
+## Setup
+
+{{< include _setup.qmd >}}
+
+```{r}
+#| echo: false
+q_no <- 0
+```
+
+### Exercise `{r} q_no`
+
+{{< include _music-rec.qmd >}}
+
+
+
+
+
+```{r}
+#| echo: false
+q_no <- q_no + 1
+```
+
+### Exercise `{r} q_no` 
+
+Create an appropriate data visualization to compare survival times between patients that did and did not receive a transplant.
+
+
+```{r}
+#| echo: false
+q_no <- q_no + 1
+```
+
+### Exercise `{r} q_no` 
+
+The observed difference between the two groups of patients is:
+
+```{r}
+heart_transplant |>
+  specify(response = survtime, explanatory = transplant) |>
+  calculate(stat = "diff in means", order = c("treatment", "control"))
+```
+
+To quantify the reliability of this point estimate, use the bootstrap to contruct and interpret a 90% confidence interval for the difference in means.
+
+
+
+```{r}
+#| echo: false
+q_no <- q_no + 1
+```
+
+### Exercise `{r} q_no` 
+
+
+Do these data provide convincing evidence of a difference between average survival times of patient who did and did not get a heart transplant?
+
+Write the hypotheses for answering this question and conduct the hypothesis test using randomization. Use 1,000 resamples. Find and interpret the p-value in context of the data and the research question and comment on the statistical discernability of this result using a discernability level of 5%.
+
+
+```{r}
+#| echo: false
+q_no <- q_no + 1
+```
+
+### Exercise `{r} q_no` 
+
+Instead of randomization, redo your test using an appropriate mathematical approximation. Explain what assumptions the approximation makes, and comment on any differences or similarities in the results between the randomization test or the mathematical test. 
+
+
+
+
+
+
+## Submission
+
+{{< include _submission.qmd >}}

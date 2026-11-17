@@ -86,6 +86,8 @@ website:
             text: Homework 5
           - href: hw/hw-6.qmd
             text: Homework 6
+          - href: hw/hw-7.qmd
+            text: Homework 7
       - href: project/overview.qmd
         text: Project
       - section: "Exam Study Guides"

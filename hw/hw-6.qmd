@@ -13,7 +13,7 @@ library(tidyverse)
 library(tidymodels)
 ```
 
-Today, we will be working with data from The Stanford University Heart Transplant Study [@turnbull1974]:
+We will be working with data from The Stanford University Heart Transplant Study [@turnbull1974]:
 
 ```{r}
 #| label: load-glimpse-data
