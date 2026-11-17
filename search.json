@@ -6627,7 +6627,7 @@
     "href": "index.html",
     "title": "STA 101 Data Analysis and Statistical Inference",
     "section": "",
-    "text": "Below is a prospective outline for the course. Due dates are firm, but topics may change with advanced notice.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nWEEK\nDATE\nTOPIC\nMATERIALS\nREADING\nMORE\nDUE\n\n\n\n1\nTue, Aug 25\n🧑‍🏫 Welcome!\n🛝 slides 00\n\n\n\n\n\n\n\nThu, Aug 27\n🧑‍🏫 The bottom line, at the top\n🛝 slides 01  🎶 notes 01\n\n📗 r4ds - intro  📘 ims - ch 1  📘 ims - ch 2  📘 ims - ch 3\n\n🎥 Meet the toolkit :: R and RStudio  🎥 Meet the toolkit :: Quarto  🏋️ Tutorial: language of data  🏋️ Tutorial: types of studies  🏋️ Tutorial: experimental design\n\n\n\n\n\nFri, Aug 28\n💻 Lab 0\n🔬 lab 00\n\n\n\n\nIntro survey @ 5PM\n\n\n2\nTue, Sep 1\n🧑‍🏫 Exploratory data analysis\n🛝 slides 02  🎶 notes 02  ⛴️ ARC info\n\n📗 r4ds - ch 1  📗 r4ds - ch 3  📘 ims - ch 5\n\n🎥 Visualizing data  🎥 Building a plot with ggplot2  🎥 Grammar of graphics  🎥 Grammar of data transformation  🎥 Exploring numerical data  🏋️ Tutorial: viz for numerical data  🏋️ Tutorial: summarizing data\n\n\n\n\n\nThu, Sep 3\n🧑‍🏫 Exploratory data analysis\n\n📘 ims - ch 4\n\n🎥 Exploring categorical data  🎥 Exploring relationships  🏋️ Tutorial: viz for categorical data\n\n\n\n\n\nFri, Sep 4\n💻 Lab 1\n🔬 lab 01\n\n\n\nLab 1 @ end-of-lab\n\n\n3\nTue, Sep 8\n🧑‍🏫 Exploratory data analysis\n🛝 slides 03  🎶 notes 03\n\n📘 ims - ch 6\n\n🏋️ Tutorial: case study  🏋️ Tutorial: visualizing two variables\n\n\n\n\n\nThu, Sep 10\n🧑‍🏫 Modeling data\n🛝 slides 04  🎶 notes 04  🧊 ae 03  🫵 practice!\n\n📘 ims - ch 7.1\n\n🎥 The language of models  🏋️ Tutorial: correlation\n\n\n\n\n\nFri, Sep 11\n💻 Lab 2\n🔬 lab 02\n\n\n\n\nHW 1 @ 10 AM  Lab 2 @ end-of-lab\n\n\n4\nTue, Sep 15\n🧑‍🏫 Simple linear regression\n🛝 slides 05  🎶 notes 05  📈 play!\n\n📘 ims - ch 7.2\n\n🎥 Simple linear regression  🏋️ Tutorial: SLR  🏋️ Tutorial: interpretation  🏋️ Tutorial: model fit\n\n\n\n\n\nThu, Sep 17\n🧑‍🏫 Multiple linear regression\n🛝 slides 06  🎶 notes 06  🐧 ae 04\n\n📘 ims - ch 8.1 - 8.2\n\n🎥 Linear regression with a categorical predictor  🎥 Linear regression with multiple predictors  🎥 Main and interaction effects  🏋️ Tutorial: additive models  🏋️ Tutorial: extensions  🏋️ Tutorial: multiple linear regression\n\n\n\n\n\nFri, Sep 18\n💻 Lab 3\n🔬 lab 03\n\n\n\n\nHW 2 @ 10 AM  Lab 3 @ end-of-lab\n\n\n5\nTue, Sep 22\n🧑‍🏫 \\(R^2\\)\n\n🛝 slides 07  🎶 notes 07\n\n\n\n\n\n\n\nThu, Sep 24\n🧑‍🏫 Model selection\n🛝 slides 08  🎶 notes 08  💎 ae 05\n\n📘 ims - ch 8.3 - 8.4\n\n\n\n\n\n\nFri, Sep 25\n💻 Lab 4\n🔬 lab 04\n\n\n\n\nHW 3 @ 10 AM  Lab 4 @ end-of-lab\n\n\n6\nTue, Sep 29\n🧑‍🏫 Logistic regression\n🛝 slides 09  🎶 notes 09 \n\n📘 ims - ch 9\n\n🎥 Logistic regression  🏋️ Tutorial: logistic regression\n\n\n\n\n\nThu, Oct 1\n🧑‍🏫 Logistic regression\n🛝 slides 10  🎶 notes 10  ✉️ ae 06\n\n\n🎥 Classification and decision errors  🎥 Overfitting and spending your data\n\n\n\n\n\nFri, Oct 2\n💻 Lab 5\n🔬 lab 05\n\n\n\nLab 5 @ end-of-lab\n\n\n7\nTue, Oct 6\n🧑‍🏫 Modeling wrap-up\n🛝 slides 11  🎶 notes 11  🌲 ae 07\n\n📘 ims - ch 10\n\n🏋️ Tutorial: case study\n\n\nHW 4 @ 3 PM\n\n\n\nThu, Oct 8\n📝 Midterm\n\n💫 guide\n\n\n\n\n\n\n\nFri, Oct 9\n❌ No Lab\n\n\n\n\n\n\n\n8\nTue, Oct 13\n❌ Fall Break - No Lecture\n\n\n\n\n\n\n\n\nThu, Oct 15\n🧑‍🏫 Causality in experiments\n🛝 slides 12  🎶 notes 12  🍞 ae 08\n\n\n\n\n\n\n\nFri, Oct 16\n💻 Project kick-off\n\n\n\n\n\n\n9\nTue, Oct 20\n🧑‍🏫 Causality in observational studies\n🛝 slides 13  🎶 notes 13\n\n\n\n\n\n\n\nThu, Oct 22\n🧑‍🏫 Intro to intervals\n🛝 slides 14  🎶 notes 14  🏠 ae 10\n\n📘 ims - ch 12  📘 ims - ch 24\n\n🎥 Quantifying uncertainty  🎥 Bootstrapping  🏋️ Tutorial: sampling uncertainty  🏋️ Tutorial: interval estimation\n\n\n\n\n\nFri, Oct 23\n💻 Project work period\n\n\n\nProject proposal @ 5 PM\n\n\n10\nTue, Oct 27\n🧑‍🏫 Intro to testing\n🛝 slides 15  🎶 notes 15\n\n📘 ims - ch 11  📘 ims - ch 14  📘 ims - ch 24\n\n🎥 Hypothesis testing  🏋️ Tutorial: permutation testing  🏋️ Tutorial: decision errors\n\n\n\n\n\nThu, Oct 29\n🧑‍🏫 Summary of inference\n🛝 slides 16  🎶 notes 16  👹 ae 11\n\n\n🏋️ Tutorial: regression inference  🏋️ Tutorial: intervals for regression\n\n\n\n\n\nFri, Oct 30\n💻 Lab 6\n🔬 lab 06\n\n\n\nLab 6 @ end-of-lab\n\n\n11\nTue, Nov 3\n🧑‍🏫 The normal distribution\n🛝 slides 17  🎶 notes 17  🦴 ae 12\n\n📘 ims - ch 13  📘 ims - ch 24\n\n\n\nHW 5 @ 3 PM\n\n\n\nThu, Nov 5\n🧑‍🏫 Inference with CLT\n\n\n\n\n\n\n\nFri, Nov 6\n💻 Lab 7\n🔬 lab 07\n\n\n\nLab 7 @ end-of-lab\n\n\n12\nTue, Nov 10\n🧑‍🏫 Inference with CLT\n🔔 ae 13\n\n\n\n\n\n\n\nThu, Nov 12\n🧑‍🏫 Inference for proportions\n🫀 ae 14\n\n📘 ims - ch 16  📘 ims - ch 17  📘 ims - ch 18\n\n🏋️ Tutorial: proportion inference  🏋️ Tutorial: two proportions  🏋️ Tutorial: independence  🏋️ Tutorial: goodness-of-fit\n\n\n\n\n\nFri, Nov 13\n💻 Lab 8\n🔬 lab 08\n\n\n\nLab 8 @ end-of-lab\n\n\n13\nTue, Nov 17\n🧑‍🏫 Inference for means\n\n📘 ims - ch 19  📘 ims - ch 20\n\n🏋️ Tutorial: bootstrap anything  🏋️ Tutorial: t distribution\n\n\nHW 6 @ 3 PM\n\n\n\nThu, Nov 19\n🧑‍🏫 Inference for means\n\n📘 ims - ch 21\n\n🏋️ Tutorial: two means\n\n\n\n\n\nFri, Nov 20\n💻 Project peer review\n\n\n\nPeer review @ end-of-lab\n\n\n14\nTue, Nov 24\n🧑‍🏫 ANOVA\n\n📘 ims - ch 22\n\n🏋️ Tutorial: ANOVA\n\nHW 7 @ 3 PM\n\n\n\nThu, Nov 26\n❌ Thanksgiving - No Lecture\n\n\n\n\n\n\n\n\nFri, Nov 27\n❌ Thanksgiving - No Lab\n\n\n\n\n\n\n\n15\nTue, Dec 1\n🧑‍🏫 Data science ethics\n\n\n🎥 Misrepresentation  🎥 Data privacy  🎥 Algorithmic bias\n\n\n\n\n\nThu, Dec 3\n🧑‍🏫 The bottom line\n\n\n\n\n\n\n\nFri, Dec 4\n💻 Project presentations\n\n\n\n\n\n\n\n16\nMon, Dec 7\n\n\n\n\nProject report @ 5 PM\n\n\n\nThu, Dec 10\n📝 Final (2PM - 5PM)",
+    "text": "Below is a prospective outline for the course. Due dates are firm, but topics may change with advanced notice.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nWEEK\nDATE\nTOPIC\nMATERIALS\nREADING\nMORE\nDUE\n\n\n\n1\nTue, Aug 25\n🧑‍🏫 Welcome!\n🛝 slides 00\n\n\n\n\n\n\n\nThu, Aug 27\n🧑‍🏫 The bottom line, at the top\n🛝 slides 01  🎶 notes 01\n\n📗 r4ds - intro  📘 ims - ch 1  📘 ims - ch 2  📘 ims - ch 3\n\n🎥 Meet the toolkit :: R and RStudio  🎥 Meet the toolkit :: Quarto  🏋️ Tutorial: language of data  🏋️ Tutorial: types of studies  🏋️ Tutorial: experimental design\n\n\n\n\n\nFri, Aug 28\n💻 Lab 0\n🔬 lab 00\n\n\n\n\nIntro survey @ 5PM\n\n\n2\nTue, Sep 1\n🧑‍🏫 Exploratory data analysis\n🛝 slides 02  🎶 notes 02  ⛴️ ARC info\n\n📗 r4ds - ch 1  📗 r4ds - ch 3  📘 ims - ch 5\n\n🎥 Visualizing data  🎥 Building a plot with ggplot2  🎥 Grammar of graphics  🎥 Grammar of data transformation  🎥 Exploring numerical data  🏋️ Tutorial: viz for numerical data  🏋️ Tutorial: summarizing data\n\n\n\n\n\nThu, Sep 3\n🧑‍🏫 Exploratory data analysis\n\n📘 ims - ch 4\n\n🎥 Exploring categorical data  🎥 Exploring relationships  🏋️ Tutorial: viz for categorical data\n\n\n\n\n\nFri, Sep 4\n💻 Lab 1\n🔬 lab 01\n\n\n\nLab 1 @ end-of-lab\n\n\n3\nTue, Sep 8\n🧑‍🏫 Exploratory data analysis\n🛝 slides 03  🎶 notes 03\n\n📘 ims - ch 6\n\n🏋️ Tutorial: case study  🏋️ Tutorial: visualizing two variables\n\n\n\n\n\nThu, Sep 10\n🧑‍🏫 Modeling data\n🛝 slides 04  🎶 notes 04  🧊 ae 03  🫵 practice!\n\n📘 ims - ch 7.1\n\n🎥 The language of models  🏋️ Tutorial: correlation\n\n\n\n\n\nFri, Sep 11\n💻 Lab 2\n🔬 lab 02\n\n\n\n\nHW 1 @ 10 AM  Lab 2 @ end-of-lab\n\n\n4\nTue, Sep 15\n🧑‍🏫 Simple linear regression\n🛝 slides 05  🎶 notes 05  📈 play!\n\n📘 ims - ch 7.2\n\n🎥 Simple linear regression  🏋️ Tutorial: SLR  🏋️ Tutorial: interpretation  🏋️ Tutorial: model fit\n\n\n\n\n\nThu, Sep 17\n🧑‍🏫 Multiple linear regression\n🛝 slides 06  🎶 notes 06  🐧 ae 04\n\n📘 ims - ch 8.1 - 8.2\n\n🎥 Linear regression with a categorical predictor  🎥 Linear regression with multiple predictors  🎥 Main and interaction effects  🏋️ Tutorial: additive models  🏋️ Tutorial: extensions  🏋️ Tutorial: multiple linear regression\n\n\n\n\n\nFri, Sep 18\n💻 Lab 3\n🔬 lab 03\n\n\n\n\nHW 2 @ 10 AM  Lab 3 @ end-of-lab\n\n\n5\nTue, Sep 22\n🧑‍🏫 \\(R^2\\)\n\n🛝 slides 07  🎶 notes 07\n\n\n\n\n\n\n\nThu, Sep 24\n🧑‍🏫 Model selection\n🛝 slides 08  🎶 notes 08  💎 ae 05\n\n📘 ims - ch 8.3 - 8.4\n\n\n\n\n\n\nFri, Sep 25\n💻 Lab 4\n🔬 lab 04\n\n\n\n\nHW 3 @ 10 AM  Lab 4 @ end-of-lab\n\n\n6\nTue, Sep 29\n🧑‍🏫 Logistic regression\n🛝 slides 09  🎶 notes 09 \n\n📘 ims - ch 9\n\n🎥 Logistic regression  🏋️ Tutorial: logistic regression\n\n\n\n\n\nThu, Oct 1\n🧑‍🏫 Logistic regression\n🛝 slides 10  🎶 notes 10  ✉️ ae 06\n\n\n🎥 Classification and decision errors  🎥 Overfitting and spending your data\n\n\n\n\n\nFri, Oct 2\n💻 Lab 5\n🔬 lab 05\n\n\n\nLab 5 @ end-of-lab\n\n\n7\nTue, Oct 6\n🧑‍🏫 Modeling wrap-up\n🛝 slides 11  🎶 notes 11  🌲 ae 07\n\n📘 ims - ch 10\n\n🏋️ Tutorial: case study\n\n\nHW 4 @ 3 PM\n\n\n\nThu, Oct 8\n📝 Midterm\n\n💫 guide\n\n\n\n\n\n\n\nFri, Oct 9\n❌ No Lab\n\n\n\n\n\n\n\n8\nTue, Oct 13\n❌ Fall Break - No Lecture\n\n\n\n\n\n\n\n\nThu, Oct 15\n🧑‍🏫 Causality in experiments\n🛝 slides 12  🎶 notes 12  🍞 ae 08\n\n\n\n\n\n\n\nFri, Oct 16\n💻 Project kick-off\n\n\n\n\n\n\n9\nTue, Oct 20\n🧑‍🏫 Causality in observational studies\n🛝 slides 13  🎶 notes 13\n\n\n\n\n\n\n\nThu, Oct 22\n🧑‍🏫 Intro to intervals\n🛝 slides 14  🎶 notes 14  🏠 ae 10\n\n📘 ims - ch 12  📘 ims - ch 24\n\n🎥 Quantifying uncertainty  🎥 Bootstrapping  🏋️ Tutorial: sampling uncertainty  🏋️ Tutorial: interval estimation\n\n\n\n\n\nFri, Oct 23\n💻 Project work period\n\n\n\nProject proposal @ 5 PM\n\n\n10\nTue, Oct 27\n🧑‍🏫 Intro to testing\n🛝 slides 15  🎶 notes 15\n\n📘 ims - ch 11  📘 ims - ch 14  📘 ims - ch 24\n\n🎥 Hypothesis testing  🏋️ Tutorial: permutation testing  🏋️ Tutorial: decision errors\n\n\n\n\n\nThu, Oct 29\n🧑‍🏫 Summary of inference\n🛝 slides 16  🎶 notes 16  👹 ae 11\n\n\n🏋️ Tutorial: regression inference  🏋️ Tutorial: intervals for regression\n\n\n\n\n\nFri, Oct 30\n💻 Lab 6\n🔬 lab 06\n\n\n\nLab 6 @ end-of-lab\n\n\n11\nTue, Nov 3\n🧑‍🏫 The normal distribution\n🛝 slides 17  🎶 notes 17  🦴 ae 12\n\n📘 ims - ch 13  📘 ims - ch 24\n\n\n\nHW 5 @ 3 PM\n\n\n\nThu, Nov 5\n🧑‍🏫 Inference with CLT\n\n\n\n\n\n\n\nFri, Nov 6\n💻 Lab 7\n🔬 lab 07\n\n\n\nLab 7 @ end-of-lab\n\n\n12\nTue, Nov 10\n🧑‍🏫 Inference with CLT\n🔔 ae 13\n\n\n\n\n\n\n\nThu, Nov 12\n🧑‍🏫 Inference for proportions\n🫀 ae 14\n\n📘 ims - ch 16  📘 ims - ch 17  📘 ims - ch 18\n\n🏋️ Tutorial: proportion inference  🏋️ Tutorial: two proportions  🏋️ Tutorial: independence  🏋️ Tutorial: goodness-of-fit\n\n\n\n\n\nFri, Nov 13\n💻 Lab 8\n🔬 lab 08\n\n\n\nLab 8 @ end-of-lab\n\n\n13\nTue, Nov 17\n🧑‍🏫 Inference for means\n🛝 slides (old)  🎶 notes (old)\n\n📘 ims - ch 19  📘 ims - ch 20\n\n🏋️ Tutorial: bootstrap anything  🏋️ Tutorial: t distribution\n\n\nHW 6 @ 3 PM\n\n\n\nThu, Nov 19\n🧑‍🏫 Inference for means\n\n📘 ims - ch 21\n\n🏋️ Tutorial: two means\n\n\n\n\n\nFri, Nov 20\n💻 Project peer review\n\n\n\nPeer review @ end-of-lab\n\n\n14\nTue, Nov 24\n🧑‍🏫 ANOVA\n\n📘 ims - ch 22\n\n🏋️ Tutorial: ANOVA\n\n\nHW 7 @ 3 PM\n\n\n\nThu, Nov 26\n❌ Thanksgiving - No Lecture\n\n\n\n\n\n\n\n\nFri, Nov 27\n❌ Thanksgiving - No Lab\n\n\n\n\n\n\n\n15\nTue, Dec 1\n🧑‍🏫 Data science ethics\n\n\n🎥 Misrepresentation  🎥 Data privacy  🎥 Algorithmic bias\n\n\n\n\n\nThu, Dec 3\n🧑‍🏫 The bottom line\n\n\n\n\n\n\n\nFri, Dec 4\n💻 Project presentations\n\n\n\n\n\n\n\n16\nMon, Dec 7\n\n\n\n\nProject report @ 5 PM\n\n\n\nThu, Dec 10\n📝 Final (2PM - 5PM)",
     "crumbs": [
       "Syllabus",
       "Schedule"
@@ -7288,36 +7288,102 @@
     ]
   },
   {
-    "objectID": "hw/hw-6.html",
-    "href": "hw/hw-6.html",
-    "title": "Homework 6",
+    "objectID": "hw/hw-7.html",
+    "href": "hw/hw-7.html",
+    "title": "Homework 7",
     "section": "",
-    "text": "Today, we will be working with data from The Stanford University Heart Transplant Study (Turnbull, Brown, and Hu 1974):\nheart_transplant &lt;- read_csv(\"data/heart-transplant.csv\")\nglimpse(heart_transplant)\n\nRows: 103\nColumns: 8\n$ id         &lt;dbl&gt; 15, 43, 61, 75, 6, 42, 54, 38, 85, 2, 103, 12, 48, 102, 35,…\n$ outcome    &lt;chr&gt; \"deceased\", \"deceased\", \"deceased\", \"deceased\", \"deceased\",…\n$ transplant &lt;chr&gt; \"control\", \"control\", \"control\", \"control\", \"control\", \"con…\n$ age        &lt;dbl&gt; 53, 43, 52, 52, 54, 36, 47, 41, 47, 51, 39, 53, 56, 40, 43,…\n$ survtime   &lt;dbl&gt; 1, 2, 2, 2, 3, 3, 3, 5, 5, 6, 6, 8, 9, 11, 12, 16, 16, 16, …\n$ acceptyear &lt;dbl&gt; 68, 70, 71, 72, 68, 70, 71, 70, 73, 68, 67, 68, 71, 74, 70,…\n$ prior      &lt;chr&gt; \"no\", \"no\", \"no\", \"no\", \"no\", \"no\", \"no\", \"no\", \"no\", \"no\",…\n$ wait       &lt;dbl&gt; NA, NA, NA, NA, NA, NA, NA, 5, NA, NA, NA, NA, NA, NA, NA, …\nThe data dictionary is as follows:",
+    "text": "We will be working again with data from The Stanford University Heart Transplant Study (Turnbull, Brown, and Hu 1974):\nheart_transplant &lt;- read_csv(\"data/heart-transplant.csv\")\nglimpse(heart_transplant)\n\nRows: 103\nColumns: 8\n$ id         &lt;dbl&gt; 15, 43, 61, 75, 6, 42, 54, 38, 85, 2, 103, 12, 48, 102, 35,…\n$ outcome    &lt;chr&gt; \"deceased\", \"deceased\", \"deceased\", \"deceased\", \"deceased\",…\n$ transplant &lt;chr&gt; \"control\", \"control\", \"control\", \"control\", \"control\", \"con…\n$ age        &lt;dbl&gt; 53, 43, 52, 52, 54, 36, 47, 41, 47, 51, 39, 53, 56, 40, 43,…\n$ survtime   &lt;dbl&gt; 1, 2, 2, 2, 3, 3, 3, 5, 5, 6, 6, 8, 9, 11, 12, 16, 16, 16, …\n$ acceptyear &lt;dbl&gt; 68, 70, 71, 72, 68, 70, 71, 70, 73, 68, 67, 68, 71, 74, 70,…\n$ prior      &lt;chr&gt; \"no\", \"no\", \"no\", \"no\", \"no\", \"no\", \"no\", \"no\", \"no\", \"no\",…\n$ wait       &lt;dbl&gt; NA, NA, NA, NA, NA, NA, NA, 5, NA, NA, NA, NA, NA, NA, NA, …\nThe data dictionary is as follows:\nUsing these data, we want to know how getting a transplant relates to survival times.",
     "crumbs": [
       "Homeworks",
-      "Homework 6"
+      "Homework 7"
     ]
   },
   {
-    "objectID": "hw/hw-6.html#setup",
-    "href": "hw/hw-6.html#setup",
-    "title": "Homework 6",
+    "objectID": "hw/hw-7.html#setup",
+    "href": "hw/hw-7.html#setup",
+    "title": "Homework 7",
     "section": "Setup",
-    "text": "Setup\n\nLog-in to your container;\nDouble-check that you have the sta101-f26-files project loaded in the upper-right corner of RStudio (this should always be true);\nGo to the “Git” tab in the upper-right panel of RStudio and click the Pull button (arrow pointing down). Now the new assignment template and dataset should appear in the hw folder of your Files;\nAt the top of the new .qmd, in between ---, you have the settings for the document (the so-called YAML, but don’t worry about that). Modify the author so that it lists lil’ ol’ you.\n\nExercise 0\nRecommend some music for us to listen to while we grade this.\nExercise 1\nIMS - Chapter 11 exercises, #8: Heart transplants.\nExercise 2\nRecreate the stacked bar plot in Exercise 1 .\nExercise 3\nCalculate the point estimate for the difference in proportions of patients who died between the treatment and control groups: \\(\\hat{p}_{treatment} - \\hat{p}_{control}\\), where \\(\\hat{p}\\) is the observed probability of dying in each group. Do this in two ways:\n\nConstruct a frequency table of outcome by transplant and calculate the difference in proportions “by hand”.\nUse specify() and calculate() to calculate the difference in proportions as shown below.\n\n\nobs_diff_outcome &lt;- heart_transplant |&gt;\n  specify(response = outcome, explanatory = transplant, success = \"deceased\") |&gt;\n  calculate(stat = \"diff in props\", order = c(\"treatment\", \"control\"))\n\nThen, confirm that you obtained the same results with the two methods.\nExercise 4\nUsing the code below, generate a null distribution for the hypothesis test for the hypothesis you formulated in Exercise 1. Use 100 resamples (reps). However, change the seed to use a different seed.\n\nset.seed(1234)\n\nnull_dist_outcome &lt;- heart_transplant |&gt;\n  specify(response = outcome, explanatory = transplant, success = \"deceased\") |&gt;\n  hypothesize(null = \"independence\") |&gt;\n  generate(reps = 100, type = \"permute\") |&gt;\n  calculate(stat = \"diff in props\", order = c(\"treatment\", \"control\"))\n\nThen, inspect the object null_dist_outcome using either glimpse() or just printing it to screen. How many rows and how many columns does it have? What does each row represent? What does each variable represent?\nExercise 5\nVisualize the distribution of simulated differences in proportions of deceased between treatment and control groups. What is the shape of this distribution? What is the center of this distribution? Are these results expected? Explain your reasoning.\nExercise 6\nCalculate the p-value using the get_p_value function. Interpret the p-value in context of the data and the research question and comment on the statistical discernibility of this result using a discernibility level of 5%.",
+    "text": "Setup\n\nLog-in to your container;\nDouble-check that you have the sta101-f26-files project loaded in the upper-right corner of RStudio (this should always be true);\nGo to the “Git” tab in the upper-right panel of RStudio and click the Pull button (arrow pointing down). Now the new assignment template and dataset should appear in the hw folder of your Files;\nAt the top of the new .qmd, in between ---, you have the settings for the document (the so-called YAML, but don’t worry about that). Modify the author so that it lists lil’ ol’ you.\n\nExercise 0\nRecommend some music for us to listen to while we grade this.\nExercise 1\nCreate an appropriate data visualization to compare survival times between patients that did and did not receive a transplant.\nExercise 2\nThe observed difference between the two groups of patients is:\n\nheart_transplant |&gt;\n  specify(response = survtime, explanatory = transplant) |&gt;\n  calculate(stat = \"diff in means\", order = c(\"treatment\", \"control\"))\n\nResponse: survtime (numeric)\nExplanatory: transplant (factor)\n# A tibble: 1 × 1\n   stat\n  &lt;dbl&gt;\n1  319.\n\n\nTo quantify the reliability of this point estimate, use the bootstrap to contruct and interpret a 90% confidence interval for the difference in means.\nExercise 3\nDo these data provide convincing evidence of a difference between average survival times of patient who did and did not get a heart transplant?\nWrite the hypotheses for answering this question and conduct the hypothesis test using randomization. Use 1,000 resamples. Find and interpret the p-value in context of the data and the research question and comment on the statistical discernability of this result using a discernability level of 5%.\nExercise 4\nInstead of randomization, redo your test using an appropriate mathematical approximation. Explain what assumptions the approximation makes, and comment on any differences or similarities in the results between the randomization test or the mathematical test.",
     "crumbs": [
       "Homeworks",
-      "Homework 6"
+      "Homework 7"
     ]
   },
   {
-    "objectID": "hw/hw-6.html#submission",
-    "href": "hw/hw-6.html#submission",
-    "title": "Homework 6",
+    "objectID": "hw/hw-7.html#submission",
+    "href": "hw/hw-7.html#submission",
+    "title": "Homework 7",
     "section": "Submission",
     "text": "Submission\n\nHit the blue Render button to generate your final PDF;\nGive your work a final look over to double-check a few things:\n\nthat your code is stylish;\nthat none of your code or pictures runs off the page. We cannot grade what we cannot read;\nthat all of your plots are well-labeled and human-readable. In other words “Flipper length (mm)” instead of flipper_length_mm;\nIf your work is lacking on any of these items, fix them and re-render as needed;\n\n\nDownload the PDF from your container;\nUpload it to Gradescope;\nDon’t forget to mark your pages.",
     "crumbs": [
       "Homeworks",
-      "Homework 6"
+      "Homework 7"
+    ]
+  },
+  {
+    "objectID": "hw/hw-4.html",
+    "href": "hw/hw-4.html",
+    "title": "Homework 4",
+    "section": "",
+    "text": "On this homework you’ll get some practice with our last two regression topics: variable selection and logistic regression.",
+    "crumbs": [
+      "Homeworks",
+      "Homework 4"
+    ]
+  },
+  {
+    "objectID": "hw/hw-4.html#setup",
+    "href": "hw/hw-4.html#setup",
+    "title": "Homework 4",
+    "section": "Setup",
+    "text": "Setup\n\nLog-in to your container;\nDouble-check that you have the sta101-f26-files project loaded in the upper-right corner of RStudio (this should always be true);\nGo to the “Git” tab in the upper-right panel of RStudio and click the Pull button (arrow pointing down). Now the new assignment template and dataset should appear in the hw folder of your Files;\nAt the top of the new .qmd, in between ---, you have the settings for the document (the so-called YAML, but don’t worry about that). Modify the author so that it lists lil’ ol’ you.\n\nExercise 0\nRecommend some music for us to listen to while we grade this.",
+    "crumbs": [
+      "Homeworks",
+      "Homework 4"
+    ]
+  },
+  {
+    "objectID": "hw/hw-4.html#part-1-model-selection",
+    "href": "hw/hw-4.html#part-1-model-selection",
+    "title": "Homework 4",
+    "section": "Part 1: model selection",
+    "text": "Part 1: model selection\nExercise 1\nLet’s revisit the weight lifting data from Homework 2:\n\nipf &lt;- read_csv(\"data/ipf.csv\")\n\n\nDon’t worry, I’m not going to make you convert to pounds. However, we do need to remove some rows:\n\nOnly keep the rows for which best3deadlift_kg, best3squat_kg, and bodyweight_kg are all positive.\nToday we will focus specifically on the results for male lifters (it’s just the only way I could get the numbers to work out);\nMake sure you perform those filters and then store the result in a data frame with a new name.\n\n\nWe are considering predicting best3deadlift_kg using best3squat_kg, bodyweight_kg, and age. So we have \\(p=3\\) candidate predictors, and we want to know which of these variables to include in an additive model. How many additive models could we construct from this set of predictors, and which model is best? Explain your reasoning;\nIn this example, explain step-by-step how a forward stepwise procedure would search for the best model. Which model would be selected?\nIn this example, explain step-by-step how a backward elimination procedure would search for the best model. Which model would be selected?\nDid you reach the same model in each of the last three parts? If not, why didn’t the selection procedures agree? If so, explain within the context of this application why the final model choice makes sense.",
+    "crumbs": [
+      "Homeworks",
+      "Homework 4"
+    ]
+  },
+  {
+    "objectID": "hw/hw-4.html#part-2-logistic-regression",
+    "href": "hw/hw-4.html#part-2-logistic-regression",
+    "title": "Homework 4",
+    "section": "Part 2: logistic regression",
+    "text": "Part 2: logistic regression\nThe General Social Survey (GSS) gathers data on contemporary American society in order to monitor and explain trends and constants in attitudes, behaviours, and attributes. Hundreds of trends have been tracked since 1972. In addition, since the GSS adopted questions from earlier surveys, trends can be followed for up to 70 years. The GSS contains a standard core of demographic, behavioural, and attitudinal questions, plus topics of special interest. Among the topics covered are civil liberties, crime and violence, intergroup tolerance, morality, national spending priorities, psychological well-being, social mobility, and stress and traumatic events.\nIn this part you will work with the 2022 General Social Survey:\n\ngss22 &lt;- read_csv(\"data/gss22.csv\")\n\nWe will focus on these variables:\n\n\nadvfront: does the respondent agree or not with “Even if it brings no immediate benefits, scientific research that advances the frontiers of knowledge is necessary and should be supported by the federal government;”\n\neduc: years of education;\n\npolviews: is the respondent “Conservative,” “Moderate,” or “Liberal.”\n\nExercise 2 (data prep)\n\nAfter reading in the data, make the categorical variables advfront and polviews factors and make the order of their levels “Agree” - “Not Agree” and “Conservative” - “Moderate” - “Liberal,” respectively;\nSplit the data into a training set (75%) and a testing set (25%), and use the random number seed 8675309 for reproducibility.\n\n\n\n\n\n\n\nUpdate (10/1/2026)\n\n\n\nSkip part b. We haven’t covered it yet.\n\n\nExercise 3 (a simple model)\n\nFit a logistic regression model that predicts advfront from educ. Report the tidy output of the model;\nWrite out the estimated model in proper notation;\nInterpret all coefficient estimates;\nUsing your estimated model, predict the probability that someone with 7 years of education agrees with the statement.\nExercise 4 (model selection)\n\n\n\n\n\n\nUpdate (10/1/2026)\n\n\n\nSkip this question. We haven’t covered it yet.\n\n\n\nFit a second model that adds the additional explanatory variable of polviews to your model from the previous question. Report the tidy output of the model;\nWrite out the estimated model in proper notation;\nYou have two logistic regression models that are both attempting to predict the same response: advfront. Which one is best? Explain your reasoning and provide evidence for your conclusion.",
+    "crumbs": [
+      "Homeworks",
+      "Homework 4"
+    ]
+  },
+  {
+    "objectID": "hw/hw-4.html#part-3-ims-exercises",
+    "href": "hw/hw-4.html#part-3-ims-exercises",
+    "title": "Homework 4",
+    "section": "Part 3: IMS exercises",
+    "text": "Part 3: IMS exercises\nThese exercises from the textbook do not require code, but you should type your responses into the same Quarto file you’ve been using. Make sure to answer the questions in full sentences.\nExercise 5\nIMS - Chapter 8 exercises, #12: Palmer penguins, predicting body mass.\nExercise 6\nIMS - Chapter 8 exercises, #14: Palmer penguins, backwards elimination.",
+    "crumbs": [
+      "Homeworks",
+      "Homework 4"
+    ]
+  },
+  {
+    "objectID": "hw/hw-4.html#submission",
+    "href": "hw/hw-4.html#submission",
+    "title": "Homework 4",
+    "section": "Submission",
+    "text": "Submission\n\nHit the blue Render button to generate your final PDF;\nGive your work a final look over to double-check a few things:\n\nthat your code is stylish;\nthat none of your code or pictures runs off the page. We cannot grade what we cannot read;\nthat all of your plots are well-labeled and human-readable. In other words “Flipper length (mm)” instead of flipper_length_mm;\nIf your work is lacking on any of these items, fix them and re-render as needed;\n\n\nDownload the PDF from your container;\nUpload it to Gradescope;\nDon’t forget to mark your pages.",
+    "crumbs": [
+      "Homeworks",
+      "Homework 4"
     ]
   },
   {
@@ -7387,69 +7453,36 @@
     ]
   },
   {
-    "objectID": "hw/hw-4.html",
-    "href": "hw/hw-4.html",
-    "title": "Homework 4",
+    "objectID": "hw/hw-6.html",
+    "href": "hw/hw-6.html",
+    "title": "Homework 6",
     "section": "",
-    "text": "On this homework you’ll get some practice with our last two regression topics: variable selection and logistic regression.",
+    "text": "We will be working with data from The Stanford University Heart Transplant Study (Turnbull, Brown, and Hu 1974):\nheart_transplant &lt;- read_csv(\"data/heart-transplant.csv\")\nglimpse(heart_transplant)\n\nRows: 103\nColumns: 8\n$ id         &lt;dbl&gt; 15, 43, 61, 75, 6, 42, 54, 38, 85, 2, 103, 12, 48, 102, 35,…\n$ outcome    &lt;chr&gt; \"deceased\", \"deceased\", \"deceased\", \"deceased\", \"deceased\",…\n$ transplant &lt;chr&gt; \"control\", \"control\", \"control\", \"control\", \"control\", \"con…\n$ age        &lt;dbl&gt; 53, 43, 52, 52, 54, 36, 47, 41, 47, 51, 39, 53, 56, 40, 43,…\n$ survtime   &lt;dbl&gt; 1, 2, 2, 2, 3, 3, 3, 5, 5, 6, 6, 8, 9, 11, 12, 16, 16, 16, …\n$ acceptyear &lt;dbl&gt; 68, 70, 71, 72, 68, 70, 71, 70, 73, 68, 67, 68, 71, 74, 70,…\n$ prior      &lt;chr&gt; \"no\", \"no\", \"no\", \"no\", \"no\", \"no\", \"no\", \"no\", \"no\", \"no\",…\n$ wait       &lt;dbl&gt; NA, NA, NA, NA, NA, NA, NA, 5, NA, NA, NA, NA, NA, NA, NA, …\nThe data dictionary is as follows:",
     "crumbs": [
       "Homeworks",
-      "Homework 4"
+      "Homework 6"
     ]
   },
   {
-    "objectID": "hw/hw-4.html#setup",
-    "href": "hw/hw-4.html#setup",
-    "title": "Homework 4",
+    "objectID": "hw/hw-6.html#setup",
+    "href": "hw/hw-6.html#setup",
+    "title": "Homework 6",
     "section": "Setup",
-    "text": "Setup\n\nLog-in to your container;\nDouble-check that you have the sta101-f26-files project loaded in the upper-right corner of RStudio (this should always be true);\nGo to the “Git” tab in the upper-right panel of RStudio and click the Pull button (arrow pointing down). Now the new assignment template and dataset should appear in the hw folder of your Files;\nAt the top of the new .qmd, in between ---, you have the settings for the document (the so-called YAML, but don’t worry about that). Modify the author so that it lists lil’ ol’ you.\n\nExercise 0\nRecommend some music for us to listen to while we grade this.",
+    "text": "Setup\n\nLog-in to your container;\nDouble-check that you have the sta101-f26-files project loaded in the upper-right corner of RStudio (this should always be true);\nGo to the “Git” tab in the upper-right panel of RStudio and click the Pull button (arrow pointing down). Now the new assignment template and dataset should appear in the hw folder of your Files;\nAt the top of the new .qmd, in between ---, you have the settings for the document (the so-called YAML, but don’t worry about that). Modify the author so that it lists lil’ ol’ you.\n\nExercise 0\nRecommend some music for us to listen to while we grade this.\nExercise 1\nIMS - Chapter 11 exercises, #8: Heart transplants.\nExercise 2\nRecreate the stacked bar plot in Exercise 1 .\nExercise 3\nCalculate the point estimate for the difference in proportions of patients who died between the treatment and control groups: \\(\\hat{p}_{treatment} - \\hat{p}_{control}\\), where \\(\\hat{p}\\) is the observed probability of dying in each group. Do this in two ways:\n\nConstruct a frequency table of outcome by transplant and calculate the difference in proportions “by hand”.\nUse specify() and calculate() to calculate the difference in proportions as shown below.\n\n\nobs_diff_outcome &lt;- heart_transplant |&gt;\n  specify(response = outcome, explanatory = transplant, success = \"deceased\") |&gt;\n  calculate(stat = \"diff in props\", order = c(\"treatment\", \"control\"))\n\nThen, confirm that you obtained the same results with the two methods.\nExercise 4\nUsing the code below, generate a null distribution for the hypothesis test for the hypothesis you formulated in Exercise 1. Use 100 resamples (reps). However, change the seed to use a different seed.\n\nset.seed(1234)\n\nnull_dist_outcome &lt;- heart_transplant |&gt;\n  specify(response = outcome, explanatory = transplant, success = \"deceased\") |&gt;\n  hypothesize(null = \"independence\") |&gt;\n  generate(reps = 100, type = \"permute\") |&gt;\n  calculate(stat = \"diff in props\", order = c(\"treatment\", \"control\"))\n\nThen, inspect the object null_dist_outcome using either glimpse() or just printing it to screen. How many rows and how many columns does it have? What does each row represent? What does each variable represent?\nExercise 5\nVisualize the distribution of simulated differences in proportions of deceased between treatment and control groups. What is the shape of this distribution? What is the center of this distribution? Are these results expected? Explain your reasoning.\nExercise 6\nCalculate the p-value using the get_p_value function. Interpret the p-value in context of the data and the research question and comment on the statistical discernibility of this result using a discernibility level of 5%.",
     "crumbs": [
       "Homeworks",
-      "Homework 4"
+      "Homework 6"
     ]
   },
   {
-    "objectID": "hw/hw-4.html#part-1-model-selection",
-    "href": "hw/hw-4.html#part-1-model-selection",
-    "title": "Homework 4",
-    "section": "Part 1: model selection",
-    "text": "Part 1: model selection\nExercise 1\nLet’s revisit the weight lifting data from Homework 2:\n\nipf &lt;- read_csv(\"data/ipf.csv\")\n\n\nDon’t worry, I’m not going to make you convert to pounds. However, we do need to remove some rows:\n\nOnly keep the rows for which best3deadlift_kg, best3squat_kg, and bodyweight_kg are all positive.\nToday we will focus specifically on the results for male lifters (it’s just the only way I could get the numbers to work out);\nMake sure you perform those filters and then store the result in a data frame with a new name.\n\n\nWe are considering predicting best3deadlift_kg using best3squat_kg, bodyweight_kg, and age. So we have \\(p=3\\) candidate predictors, and we want to know which of these variables to include in an additive model. How many additive models could we construct from this set of predictors, and which model is best? Explain your reasoning;\nIn this example, explain step-by-step how a forward stepwise procedure would search for the best model. Which model would be selected?\nIn this example, explain step-by-step how a backward elimination procedure would search for the best model. Which model would be selected?\nDid you reach the same model in each of the last three parts? If not, why didn’t the selection procedures agree? If so, explain within the context of this application why the final model choice makes sense.",
-    "crumbs": [
-      "Homeworks",
-      "Homework 4"
-    ]
-  },
-  {
-    "objectID": "hw/hw-4.html#part-2-logistic-regression",
-    "href": "hw/hw-4.html#part-2-logistic-regression",
-    "title": "Homework 4",
-    "section": "Part 2: logistic regression",
-    "text": "Part 2: logistic regression\nThe General Social Survey (GSS) gathers data on contemporary American society in order to monitor and explain trends and constants in attitudes, behaviours, and attributes. Hundreds of trends have been tracked since 1972. In addition, since the GSS adopted questions from earlier surveys, trends can be followed for up to 70 years. The GSS contains a standard core of demographic, behavioural, and attitudinal questions, plus topics of special interest. Among the topics covered are civil liberties, crime and violence, intergroup tolerance, morality, national spending priorities, psychological well-being, social mobility, and stress and traumatic events.\nIn this part you will work with the 2022 General Social Survey:\n\ngss22 &lt;- read_csv(\"data/gss22.csv\")\n\nWe will focus on these variables:\n\n\nadvfront: does the respondent agree or not with “Even if it brings no immediate benefits, scientific research that advances the frontiers of knowledge is necessary and should be supported by the federal government;”\n\neduc: years of education;\n\npolviews: is the respondent “Conservative,” “Moderate,” or “Liberal.”\n\nExercise 2 (data prep)\n\nAfter reading in the data, make the categorical variables advfront and polviews factors and make the order of their levels “Agree” - “Not Agree” and “Conservative” - “Moderate” - “Liberal,” respectively;\nSplit the data into a training set (75%) and a testing set (25%), and use the random number seed 8675309 for reproducibility.\n\n\n\n\n\n\n\nUpdate (10/1/2026)\n\n\n\nSkip part b. We haven’t covered it yet.\n\n\nExercise 3 (a simple model)\n\nFit a logistic regression model that predicts advfront from educ. Report the tidy output of the model;\nWrite out the estimated model in proper notation;\nInterpret all coefficient estimates;\nUsing your estimated model, predict the probability that someone with 7 years of education agrees with the statement.\nExercise 4 (model selection)\n\n\n\n\n\n\nUpdate (10/1/2026)\n\n\n\nSkip this question. We haven’t covered it yet.\n\n\n\nFit a second model that adds the additional explanatory variable of polviews to your model from the previous question. Report the tidy output of the model;\nWrite out the estimated model in proper notation;\nYou have two logistic regression models that are both attempting to predict the same response: advfront. Which one is best? Explain your reasoning and provide evidence for your conclusion.",
-    "crumbs": [
-      "Homeworks",
-      "Homework 4"
-    ]
-  },
-  {
-    "objectID": "hw/hw-4.html#part-3-ims-exercises",
-    "href": "hw/hw-4.html#part-3-ims-exercises",
-    "title": "Homework 4",
-    "section": "Part 3: IMS exercises",
-    "text": "Part 3: IMS exercises\nThese exercises from the textbook do not require code, but you should type your responses into the same Quarto file you’ve been using. Make sure to answer the questions in full sentences.\nExercise 5\nIMS - Chapter 8 exercises, #12: Palmer penguins, predicting body mass.\nExercise 6\nIMS - Chapter 8 exercises, #14: Palmer penguins, backwards elimination.",
-    "crumbs": [
-      "Homeworks",
-      "Homework 4"
-    ]
-  },
-  {
-    "objectID": "hw/hw-4.html#submission",
-    "href": "hw/hw-4.html#submission",
-    "title": "Homework 4",
+    "objectID": "hw/hw-6.html#submission",
+    "href": "hw/hw-6.html#submission",
+    "title": "Homework 6",
     "section": "Submission",
     "text": "Submission\n\nHit the blue Render button to generate your final PDF;\nGive your work a final look over to double-check a few things:\n\nthat your code is stylish;\nthat none of your code or pictures runs off the page. We cannot grade what we cannot read;\nthat all of your plots are well-labeled and human-readable. In other words “Flipper length (mm)” instead of flipper_length_mm;\nIf your work is lacking on any of these items, fix them and re-render as needed;\n\n\nDownload the PDF from your container;\nUpload it to Gradescope;\nDon’t forget to mark your pages.",
     "crumbs": [
       "Homeworks",
-      "Homework 4"
+      "Homework 6"
     ]
   },
   {
