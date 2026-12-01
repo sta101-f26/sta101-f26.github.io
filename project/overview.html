@@ -331,7 +331,10 @@ ul.task-list li input[type="checkbox"] {
   </ul></li>
   <li><a href="#exploratory-analysis" id="toc-exploratory-analysis" class="nav-link" data-scroll-target="#exploratory-analysis">Exploratory analysis</a></li>
   <li><a href="#peer-review" id="toc-peer-review" class="nav-link" data-scroll-target="#peer-review">Peer review</a></li>
-  <li><a href="#presentation" id="toc-presentation" class="nav-link" data-scroll-target="#presentation">Presentation</a></li>
+  <li><a href="#presentation" id="toc-presentation" class="nav-link" data-scroll-target="#presentation">Presentation</a>
+  <ul class="collapse">
+  <li><a href="#grading-criteria" id="toc-grading-criteria" class="nav-link" data-scroll-target="#grading-criteria">Grading criteria</a></li>
+  </ul></li>
   <li><a href="#report" id="toc-report" class="nav-link" data-scroll-target="#report">Report</a></li>
   <li><a href="#peer-evaluation" id="toc-peer-evaluation" class="nav-link" data-scroll-target="#peer-evaluation">Peer evaluation</a></li>
   </ul>
@@ -388,12 +391,12 @@ ul.task-list li input[type="checkbox"] {
 <tr class="even">
 <td>Final presentation</td>
 <td>Friday December 4 in lab</td>
-<td>40</td>
+<td>35</td>
 </tr>
 <tr class="odd">
 <td>Final report</td>
 <td>Monday December 7 @ 5pm</td>
-<td>30</td>
+<td>35</td>
 </tr>
 <tr class="even">
 <td>Peer evaluation</td>
@@ -506,24 +509,153 @@ Resources for datasets
 <section id="presentation" class="level2">
 <h2 class="anchored" data-anchor-id="presentation">Presentation</h2>
 <p>During your lab section on Friday December 4 (LDOC), each team will give a five minute presentation about their project and then take two minutes of questions from the audience.</p>
-<p>The presentation should introduce your research question and data set, showcase visualizations, and discuss the primary conclusions. These slides should serve as a brief visual addition to your written report and will be graded for content and quality. You can create your slides with any software you like (Keynote, PowerPoint, Google Slides, etc.). We recommend choosing an option that’s easy to collaborate with, e.g., Google Slides.</p>
-<p>The slide deck should be roughly 6 content slides + 1 title slide. Here is a <em>suggested</em> outline as you think through the slides; you <u><strong>do not</strong></u> have to use this exact format for the 6 slides.</p>
+<p>The presentation should introduce your research question and data set, showcase visualizations, and discuss the primary conclusions. These slides should serve as a brief visual addition to your written report and will be graded for content and quality. You can create your slides with any software you like (Keynote, PowerPoint, Google Slides, etc.). We recommend choosing an option that’s easy to collaborate with (eg. Google Slides).</p>
+<p>The slide deck should be roughly 6 content slides + 1 title slide. Here is a <em>suggested</em> outline as you think through the slides, but you <u><strong>do not</strong></u> have to use this exact format for the 6 slides:</p>
 <ul>
 <li>Title Slide</li>
 <li>Slide 1: Introduce the topic and motivation</li>
 <li>Slide 2: Introduce the data</li>
-<li>Slide 3-5: Highlights from EDA and analysis</li>
+<li>Slide 3-5: Highlights from EDA and/or analysis</li>
 <li>Slide 6: Conclusions + discussion + critique</li>
 </ul>
+<section id="grading-criteria" class="level3">
+<h3 class="anchored" data-anchor-id="grading-criteria">Grading criteria</h3>
+<p>The presentation is 35 / 100 points for the final project, broken down as follows:</p>
+<ul>
+<li>(10pts) <strong>Slides</strong>: Are the slides well organized, readable, not full of text, featuring figures with legible labels, legends, etc?</li>
+<li>(10pts) <strong>Delivery</strong>:
+<ul>
+<li>Time management: Did the team divide the time well amongst themselves or got cut off going over time?</li>
+<li>Professionalism: How well did the team present? Does the presentation appear to be well practiced? Did everyone get a chance to say something meaningful about the project?</li>
+<li>Teamwork: Did the team present a unified story, or did it seem like independent pieces of work patched together?</li>
+<li>Creativity and critical thought: Is the project carefully thought out? Does it appear that time and effort went into the planning and implementation of the project?</li>
+</ul></li>
+<li>(10pts) <strong>Content</strong>:
+<ul>
+<li>Is the question well articulated in the presentation?</li>
+<li>Can the question be answered with the data?</li>
+<li>Does the analysis answer the question?</li>
+<li>Are the conclusion(s) made based on the analysis justifiable?</li>
+<li>Are the limitations carefully considered and articulated?</li>
+</ul></li>
+<li>(5pts) <strong>Q&amp;A</strong>: Does the team provide satisfactory answers to audience questions at the end of their presentation.</li>
+</ul>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Two pet peeves to avoid
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>your slides should not include <em>any</em> R code or raw R output. If you wish to display a table of numbers, this should be neatly formatted like we would encounter in a publication;</li>
+<li>to deliver your presentation, <em>do not read off of your phone</em>. This is a bad habit that looks very unprofessional. If you wish to consult notes or follow a script, please prepare these on paper or note cards.</li>
+</ol>
+</div>
+</div>
+</section>
 </section>
 <section id="report" class="level2">
 <h2 class="anchored" data-anchor-id="report">Report</h2>
-<p>Using R + Quarto, each team will write a reproducible report summarizing their data analysis and submit it on Monday December 7.</p>
-<p><em>Details to come about grading and format.</em></p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+This is not a “kitchen sink” exercise
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>We’ve all heard “that meeting could have been an e-mail.” Well there’s also “that model could have been a picture.” To earn full credit on your project, you are not required to use every technique introduced in our course. It is possible to earn full credit by intelligently discussing a few well-designed visualizations, and it is also possible to earn full credit by doing model selection and inference. The dataset and research questions that you chose will largely determine which approach is most appropriate, but they are both valid.</p>
+</div>
+</div>
+<p>Using R + Quarto, each team will write a reproducible report summarizing their data analysis and submit it on Monday December 7. The mandatory components of the report are below, and the score will be broken down as follows:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Total</th>
+<th>35 pts</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Introduction/Data</strong></td>
+<td>5 pts</td>
+</tr>
+<tr class="even">
+<td><strong>Analysis</strong></td>
+<td>15 pts</td>
+</tr>
+<tr class="odd">
+<td><strong>Discussion</strong></td>
+<td>5 pts</td>
+</tr>
+<tr class="even">
+<td><strong>Organization + formatting</strong></td>
+<td>5 pts</td>
+</tr>
+<tr class="odd">
+<td><strong>Code style + smell</strong></td>
+<td>5 pts</td>
+</tr>
+</tbody>
+</table>
+<p>You are free to add additional sections as necessary. The report, including tables and figures, should be no more than 6 pages long (if it were printed). There is no minimum page requirement; however, you should comprehensively address all components of your analysis in the report. To check how many pages your report is, open it in your browser and go to File &gt; Print &gt; Save as PDF and review the number of pages. Be selective in what you include in your final write-up. The goal is to write a cohesive narrative that demonstrates a thorough and comprehensive analysis rather than to explain every step of the analysis.</p>
+<p>You are welcome to include an appendix with additional work at the end of the written report document; however, grading will largely be based on the content in the main body of the report. You should assume the reader will not see the material in the appendix unless prompted to view it in the main body of the report. The appendix should be neatly formatted and easy for the reader to navigate. It is not included in the 10-page limit.</p>
+<p>See below the fold for detailed description of the grading criteria for each component of the report:</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Report components and grading criteria
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<section id="introduction" class="level3">
+<h3 class="anchored" data-anchor-id="introduction">Introduction</h3>
+<p>This section includes an introduction to the project motivation and research question.</p>
+<p><strong>Grading criteria:</strong> The research question and motivation are clearly stated in the introduction, including citations for the data source and any external research.</p>
+</section>
+<section id="data" class="level3">
+<h3 class="anchored" data-anchor-id="data">Data</h3>
+<p>This section includes a description of the data. Describe the data and definitions of key variables. Also include a description of any data cleaning steps you took to prepare the data for analysis. Some preliminary data exploration (pictures and summaries) may be presented at this stage to better acquaint the reader with the data, but this is not essential if more is to come in the analysis section.</p>
+<p><strong>Grading criteria:</strong> The data are clearly described, including a description about how the data were originally collected and a concise definition of the variables relevant to understanding the report. The data cleaning process is clearly described, including any decisions made in the process (e.g., creating new variables, removing observations, etc.) The exploratory data analysis helps the reader better understand the observations in the data along with interesting and relevant relationships between the variables.</p>
+</section>
+<section id="analysis" class="level3">
+<h3 class="anchored" data-anchor-id="analysis">Analysis</h3>
+<p>This is where you will discuss your findings and describe the key results from your analysis. The goal is not to interpret every single element of a visualization or output shown, but instead to address the research questions, using the interpretations to support your conclusions. Focus on the variables that help you answer the research question and that provide relevant context for the reader.</p>
+<p><strong>Grading criteria:</strong> The analysis steps are appropriate for the data and research question. A thorough and careful approach is used to determine analysis types and any concerns over appropriateness of analyses chosen are addressed. The analysis results are clearly assesses and interesting findings from the analysis are described. Interpretations are used to to support the key findings and conclusions, rather than merely listing, e.g., the interpretation of every summary statistic.</p>
+</section>
+<section id="discussion" class="level3">
+<h3 class="anchored" data-anchor-id="discussion">Discussion</h3>
+<p>In this section you’ll include a summary of what you have learned about your research question along with statistical arguments supporting your conclusions. In addition, discuss the limitations of your analysis and provide suggestions on ways the analysis could be improved. Any potential issues pertaining to the reliability and validity of your data and appropriateness of the statistical analysis should also be discussed here. Lastly, you might choose to include ideas for future work, but do this only if you have realistic ideas that are relevant to your project.</p>
+<p><strong>Grading criteria:</strong> Overall conclusions from analysis are clearly described, and the analysis results are put into the larger context of the subject matter and original research question. There is thoughtful consideration of potential limitations of the data and/or analysis. If ideas for future work are described, these are realistic and relevant to the project.</p>
+</section>
+<section id="organization-formatting" class="level3">
+<h3 class="anchored" data-anchor-id="organization-formatting">Organization + formatting</h3>
+<p>This is an assessment of the overall presentation and formatting of the written report.</p>
+<p><strong>Grading criteria:</strong> The report neatly written and organized with clear section headers and appropriately sized figures with informative labels. Numerical results are displayed with a reasonable number of digits, and all visualizations are neatly formatted. All citations and links are properly formatted. If there is an appendix, it is reasonably organized and easy for the reader to find relevant information. All code, warnings, and messages are suppressed. The main body of the written report (not including the appendix) is no longer than 10 pages.</p>
+</section>
+<section id="code-style-smell" class="level3">
+<h3 class="anchored" data-anchor-id="code-style-smell">Code style + smell</h3>
+<p>This is an assessment of the overall presentation and formatting of the written report.</p>
+<p><strong>Grading criteria:</strong> The report neatly written and organized with clear section headers and appropriately sized figures with informative labels. Numerical results are displayed with a reasonable number of digits, and all visualizations are neatly formatted. All citations and links are properly formatted. If there is an appendix, it is reasonably organized and easy for the reader to find relevant information. All code, warnings, and messages are suppressed. The main body of the written report (not including the appendix) is no longer than 10 pages.</p>
+</section>
+</div>
+</div>
+</div>
 </section>
 <section id="peer-evaluation" class="level2">
 <h2 class="anchored" data-anchor-id="peer-evaluation">Peer evaluation</h2>
-<p>At the end of all this, everyone will submit a confidential evaluation of the members of your group. <em>Details to come about grading and format.</em></p>
+<p>After you submit your final report on Monday December 7, you will be asked to fill out a survey via <code>TEAMMATES</code> where you rate the contribution and teamwork of each team member by assigning a contribution percentage for each team member. Filling out the survey is a prerequisite for getting credit on the team member evaluation. If you are suggesting that an individual did less than half the expected contribution given your team size (e.g., for a team of four students, if a student contributed less than 12.5% of the total effort), please provide some explanation. If any individual gets an average peer score indicating that this was the case, their grade will be assessed accordingly and penalties may apply beyond the teamwork component of the grade.</p>
 
 
 </section>
