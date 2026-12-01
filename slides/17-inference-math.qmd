@@ -1,0 +1,1115 @@
+---
+title: "Inference with the normal distribution"
+subtitle: "Lecture 17"
+date: "2026-11-3"
+format: 
+  revealjs: 
+    output-file: 17-inference-math-slides.html
+    footer: "[🔗 sta101-f26.github.io](https://sta101-f26.github.io/)"
+    theme: slides.scss
+    transition: fade
+    slide-number: true
+    logo: images/logo.png
+    toc: false
+  html: 
+    code-link: true
+filters:
+  - shinylive
+---
+
+```{r}
+#| label: load-packages
+#| message: false
+#| echo: false
+library(tidyverse)
+library(tidymodels)
+library(openintro)
+library(scales)      # for pretty axis labels
+library(glue)        # for constructing character strings
+library(knitr)       # for neatly formatted tables
+```
+
+# The story so far
+
+## Our statistical problem {.medium .scrollable}
+
+::: incremental
+- We want to understand how two numerical variables $X$ and $Y$ are related;
+- We do so through the lens of this model:
+
+  $$
+  Y=\beta_0+\beta_1X+\varepsilon.
+  $$
+  
+- $\beta_1$ describes the relationship, and we want to know what it is;
+- Using a messy, meager, incomplete, imperfect sample of data, we construct our best guess:
+
+  $$
+  \widehat{Y}=b_0+b_1X.
+  $$
+- $b_1$ is our *point estimate* of $\beta_1$. How reliable is it?
+:::
+
+## Grand summary from last time {.scrollable}
+
+Pay close attention to the similarities and differences:
+
+:::: columns 
+
+::: column 
+![](images/16/bootstrap.png)
+:::
+
+::: {.column .fragment}
+![](images/16/permutation.png)
+:::
+
+::::
+
+## The main ideas {.medium}
+
+In statistics, we quantify uncertainty with *distributions*:
+
+::: incremental 
+- The sampling distribution describes how an estimate would vary across alternative datasets;
+    - the spread of this distribution communicates uncertainty/reliability;
+    - high probability regions provide a range of likely values (*confidence interval*);
+    
+- The null distribution describes how an estimate would vary across alternative datasets if the null hypothesis happened to be true;
+    - compare this to the actual point estimate to quantify the strength of evidence for competing claims.
+:::
+
+## We must approximate! {.medium}
+
+::: incremental
+- Literally collecting new, alternative datasets is costly and impractical (if it was so easy, we would have made our original sample size larger in the first place);
+- We fake it with simulation (bootstrapping or permutation) and approximate the sampling and null distributions with histograms;
+- Next, we explore a set of pencil-and-paper *mathematical* techniques for approximating these distributions.
+:::
+. . .
+
+(This is where things start to resemble AP Stats)
+
+
+## Recall this example
+
+Recall the `openintro::loans_full_schema` data frame:
+
+::: incremental
+- `{r} nrow(loans_full_schema)` rows;
+- each row is an *approved* loan applicant;
+- the columns contain financial info about that person, including...
+
+    - annual income (in log $);
+    - amount of non-mortgage debt outstanding (in log $).
+
+- What is the relationship between these two variables?
+:::
+
+## Model fit with three observations
+
+:::: columns 
+
+::: column
+
+```{r}
+#| echo: false
+#| message: false
+n = 3
+subsample <- loans_full_schema |>
+  drop_na(annual_income, total_credit_utilized) |>
+  filter(log(annual_income) > 0) |>
+  filter(log(total_credit_utilized) > 0) |>
+  slice_head(n = n) |>
+  mutate(
+    log_inc = log(annual_income),
+    log_cred = log(total_credit_utilized)
+  )
+
+subsample|>
+  ggplot(aes(x = log_inc, y = log_cred)) + 
+  geom_point() + 
+  geom_smooth(method = "lm") + 
+  coord_cartesian(xlim = c(7, 15), ylim = c(0, 15)) + 
+  labs(
+    x = "Annual income (log $)",
+    y = "Credit utilization (log $)",
+    title = paste("Model fit with sample size of ", n, " people", sep = "")
+  ) + 
+  theme(title = element_text(size = 14, face = "bold"))
+```
+
+:::
+
+::: column
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+#| cache: true
+
+set.seed(2345)
+
+subsample |>
+  specify(log_cred ~ log_inc) |>
+  generate(reps = 500, type = "bootstrap") |>
+  fit() |>
+  filter(term == "log_inc") |>
+  ggplot(aes(x = estimate)) + 
+  geom_histogram() + 
+  coord_cartesian(xlim = c(-20, 20))
+```
+
+:::
+
+::::
+
+## Model fit with five observations
+
+:::: columns 
+
+::: column
+
+```{r}
+#| echo: false
+#| message: false
+n = 5
+subsample <- loans_full_schema |>
+  drop_na(annual_income, total_credit_utilized) |>
+  filter(log(annual_income) > 0) |>
+  filter(log(total_credit_utilized) > 0) |>
+  slice_head(n = n) |>
+  mutate(
+    log_inc = log(annual_income),
+    log_cred = log(total_credit_utilized)
+  )
+
+subsample|>
+  ggplot(aes(x = log_inc, y = log_cred)) + 
+  geom_point() + 
+  geom_smooth(method = "lm") + 
+  coord_cartesian(xlim = c(7, 15), ylim = c(0, 15)) + 
+  labs(
+    x = "Annual income (log $)",
+    y = "Credit utilization (log $)",
+    title = paste("Model fit with sample size of ", n, " people", sep = "")
+  ) + 
+  theme(title = element_text(size = 14, face = "bold"))
+```
+
+:::
+
+::: column
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+#| cache: true
+set.seed(2345)
+
+subsample |>
+  specify(log_cred ~ log_inc) |>
+  generate(reps = 500, type = "bootstrap") |>
+  fit() |>
+  filter(term == "log_inc") |>
+  ggplot(aes(x = estimate)) + 
+  geom_histogram() + 
+  coord_cartesian(xlim = c(-20, 20)) + 
+  labs(
+    title = "Bootstrap distribution for slope"
+  )
+```
+
+:::
+
+::::
+
+## Double the sample size
+
+:::: columns 
+
+::: column
+
+```{r}
+#| echo: false
+#| message: false
+n = 5*2
+subsample <- loans_full_schema |>
+  drop_na(annual_income, total_credit_utilized) |>
+  filter(log(annual_income) > 0) |>
+  filter(log(total_credit_utilized) > 0) |>
+  slice_head(n = n) |>
+  mutate(
+    log_inc = log(annual_income),
+    log_cred = log(total_credit_utilized)
+  )
+
+subsample|>
+  ggplot(aes(x = log_inc, y = log_cred)) + 
+  geom_point() + 
+  geom_smooth(method = "lm") + 
+  coord_cartesian(xlim = c(7, 15), ylim = c(0, 15)) +  
+  labs(
+    x = "Annual income (log $)",
+    y = "Credit utilization (log $)",
+    title = paste("Model fit with sample size of ", n, " people", sep = "")
+  ) + 
+  theme(title = element_text(size = 14, face = "bold"))
+```
+
+:::
+
+::: column
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+#| cache: true
+set.seed(2345)
+
+subsample |>
+  specify(log_cred ~ log_inc) |>
+  generate(reps = 500, type = "bootstrap") |>
+  fit() |>
+  filter(term == "log_inc") |>
+  ggplot(aes(x = estimate)) + 
+  geom_histogram() + 
+  coord_cartesian(xlim = c(-20, 20)) + 
+  labs(
+    title = "Bootstrap distribution for slope"
+  )
+```
+
+:::
+
+::::
+
+## Double the sample size again
+
+:::: columns 
+
+::: column
+
+```{r}
+#| echo: false
+#| message: false
+n = 5*2*2
+subsample <- loans_full_schema |>
+  drop_na(annual_income, total_credit_utilized) |>
+  filter(log(annual_income) > 0) |>
+  filter(log(total_credit_utilized) > 0) |>
+  slice_head(n = n) |>
+  mutate(
+    log_inc = log(annual_income),
+    log_cred = log(total_credit_utilized)
+  )
+
+subsample|>
+  ggplot(aes(x = log_inc, y = log_cred)) + 
+  geom_point() + 
+  geom_smooth(method = "lm") + 
+  coord_cartesian(xlim = c(7, 15), ylim = c(0, 15)) + 
+  labs(
+    x = "Annual income (log $)",
+    y = "Credit utilization (log $)",
+    title = paste("Model fit with sample size of ", n, " people", sep = "")
+  ) + 
+  theme(title = element_text(size = 14, face = "bold"))
+```
+
+:::
+
+::: column
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+#| cache: true
+set.seed(2345)
+
+subsample |>
+  specify(log_cred ~ log_inc) |>
+  generate(reps = 500, type = "bootstrap") |>
+  fit() |>
+  filter(term == "log_inc") |>
+  ggplot(aes(x = estimate)) + 
+  geom_histogram() + 
+  coord_cartesian(xlim = c(-20, 20)) + 
+  labs(
+    title = "Bootstrap distribution for slope"
+  )
+```
+
+:::
+
+::::
+
+## Double the sample size again
+
+:::: columns 
+
+::: column
+
+```{r}
+#| echo: false
+#| message: false
+n = 5*2*2*2
+subsample <- loans_full_schema |>
+  drop_na(annual_income, total_credit_utilized) |>
+  filter(log(annual_income) > 0) |>
+  filter(log(total_credit_utilized) > 0) |>
+  slice_head(n = n) |>
+  mutate(
+    log_inc = log(annual_income),
+    log_cred = log(total_credit_utilized)
+  )
+
+subsample|>
+  ggplot(aes(x = log_inc, y = log_cred)) + 
+  geom_point() + 
+  geom_smooth(method = "lm") + 
+  coord_cartesian(xlim = c(7, 15), ylim = c(0, 15)) + 
+  labs(
+    x = "Annual income (log $)",
+    y = "Credit utilization (log $)",
+    title = paste("Model fit with sample size of ", n, " people", sep = "")
+  ) + 
+  theme(title = element_text(size = 14, face = "bold"))
+```
+
+:::
+
+::: column
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+#| cache: true
+set.seed(2345)
+
+subsample |>
+  specify(log_cred ~ log_inc) |>
+  generate(reps = 500, type = "bootstrap") |>
+  fit() |>
+  filter(term == "log_inc") |>
+  ggplot(aes(x = estimate)) + 
+  geom_histogram() + 
+  coord_cartesian(xlim = c(-20, 20)) + 
+  labs(
+    title = "Bootstrap distribution for slope"
+  )
+```
+
+:::
+
+::::
+
+## Double the sample size again
+
+:::: columns 
+
+::: column
+
+```{r}
+#| echo: false
+#| message: false
+n = 5*2*2*2*2
+subsample <- loans_full_schema |>
+  drop_na(annual_income, total_credit_utilized) |>
+  filter(log(annual_income) > 0) |>
+  filter(log(total_credit_utilized) > 0) |>
+  slice_head(n = n) |>
+  mutate(
+    log_inc = log(annual_income),
+    log_cred = log(total_credit_utilized)
+  )
+
+subsample|>
+  ggplot(aes(x = log_inc, y = log_cred)) + 
+  geom_point() + 
+  geom_smooth(method = "lm") + 
+  coord_cartesian(xlim = c(7, 15), ylim = c(0, 15)) + 
+  labs(
+    x = "Annual income (log $)",
+    y = "Credit utilization (log $)",
+    title = paste("Model fit with sample size of ", n, " people", sep = "")
+  ) + 
+  theme(title = element_text(size = 14, face = "bold"))
+```
+
+:::
+
+::: column
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+#| cache: true
+set.seed(2345)
+
+subsample |>
+  specify(log_cred ~ log_inc) |>
+  generate(reps = 500, type = "bootstrap") |>
+  fit() |>
+  filter(term == "log_inc") |>
+  ggplot(aes(x = estimate)) + 
+  geom_histogram() + 
+  coord_cartesian(xlim = c(-20, 20)) + 
+  labs(
+    title = "Bootstrap distribution for slope"
+  )
+```
+
+:::
+
+::::
+
+## Double the sample size again
+
+:::: columns 
+
+::: column
+
+```{r}
+#| echo: false
+#| message: false
+n = 5*2*2*2*2*2
+subsample <- loans_full_schema |>
+  drop_na(annual_income, total_credit_utilized) |>
+  filter(log(annual_income) > 0) |>
+  filter(log(total_credit_utilized) > 0) |>
+  slice_head(n = n) |>
+  mutate(
+    log_inc = log(annual_income),
+    log_cred = log(total_credit_utilized)
+  )
+
+subsample|>
+  ggplot(aes(x = log_inc, y = log_cred)) + 
+  geom_point() + 
+  geom_smooth(method = "lm") + 
+  coord_cartesian(xlim = c(7, 15), ylim = c(0, 15)) + 
+  labs(
+    x = "Annual income (log $)",
+    y = "Credit utilization (log $)",
+    title = paste("Model fit with sample size of ", n, " people", sep = "")
+  ) + 
+  theme(title = element_text(size = 14, face = "bold"))
+```
+
+:::
+
+::: column
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+#| cache: true
+set.seed(2345)
+
+subsample |>
+  specify(log_cred ~ log_inc) |>
+  generate(reps = 500, type = "bootstrap") |>
+  fit() |>
+  filter(term == "log_inc") |>
+  ggplot(aes(x = estimate)) + 
+  geom_histogram() + 
+  coord_cartesian(xlim = c(-20, 20)) + 
+  labs(
+    title = "Bootstrap distribution for slope"
+  )
+```
+
+:::
+
+::::
+
+## Double the sample size again
+
+:::: columns 
+
+::: column
+
+```{r}
+#| echo: false
+#| message: false
+n = 5*2*2*2*2*2*2
+subsample <- loans_full_schema |>
+  drop_na(annual_income, total_credit_utilized) |>
+  filter(log(annual_income) > 0) |>
+  filter(log(total_credit_utilized) > 0) |>
+  slice_head(n = n) |>
+  mutate(
+    log_inc = log(annual_income),
+    log_cred = log(total_credit_utilized)
+  )
+
+subsample|>
+  ggplot(aes(x = log_inc, y = log_cred)) + 
+  geom_point() + 
+  geom_smooth(method = "lm") + 
+  coord_cartesian(xlim = c(7, 15), ylim = c(0, 15)) + 
+  labs(
+    x = "Annual income (log $)",
+    y = "Credit utilization (log $)",
+    title = paste("Model fit with sample size of ", n, " people", sep = "")
+  ) + 
+  theme(title = element_text(size = 14, face = "bold"))
+```
+
+:::
+
+::: column
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+#| cache: true
+set.seed(2345)
+
+subsample |>
+  specify(log_cred ~ log_inc) |>
+  generate(reps = 500, type = "bootstrap") |>
+  fit() |>
+  filter(term == "log_inc") |>
+  ggplot(aes(x = estimate)) + 
+  geom_histogram() + 
+  coord_cartesian(xlim = c(-20, 20)) + 
+  labs(
+    title = "Bootstrap distribution for slope"
+  )
+```
+
+:::
+
+::::
+
+## Double the sample size again
+
+:::: columns 
+
+::: column
+
+```{r}
+#| echo: false
+#| message: false
+n = 5*2*2*2*2*2*2*2
+subsample <- loans_full_schema |>
+  drop_na(annual_income, total_credit_utilized) |>
+  filter(log(annual_income) > 0) |>
+  filter(log(total_credit_utilized) > 0) |>
+  slice_head(n = n) |>
+  mutate(
+    log_inc = log(annual_income),
+    log_cred = log(total_credit_utilized)
+  )
+
+subsample|>
+  ggplot(aes(x = log_inc, y = log_cred)) + 
+  geom_point() + 
+  geom_smooth(method = "lm") + 
+  coord_cartesian(xlim = c(7, 15), ylim = c(0, 15)) + 
+  labs(
+    x = "Annual income (log $)",
+    y = "Credit utilization (log $)",
+    title = paste("Model fit with sample size of ", n, " people", sep = "")
+  ) + 
+  theme(title = element_text(size = 14, face = "bold"))
+```
+
+:::
+
+::: column
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+#| cache: true
+set.seed(2345)
+
+subsample |>
+  specify(log_cred ~ log_inc) |>
+  generate(reps = 500, type = "bootstrap") |>
+  fit() |>
+  filter(term == "log_inc") |>
+  ggplot(aes(x = estimate)) + 
+  geom_histogram() + 
+  coord_cartesian(xlim = c(-20, 20)) + 
+  labs(
+    title = "Bootstrap distribution for slope"
+  )
+```
+
+:::
+
+::::
+
+## Double the sample size again
+
+:::: columns 
+
+::: column
+
+```{r}
+#| echo: false
+#| message: false
+n = 5*2*2*2*2*2*2*2*2
+subsample <- loans_full_schema |>
+  drop_na(annual_income, total_credit_utilized) |>
+  filter(log(annual_income) > 0) |>
+  filter(log(total_credit_utilized) > 0) |>
+  slice_head(n = n) |>
+  mutate(
+    log_inc = log(annual_income),
+    log_cred = log(total_credit_utilized)
+  )
+
+subsample|>
+  ggplot(aes(x = log_inc, y = log_cred)) + 
+  geom_point() + 
+  geom_smooth(method = "lm") + 
+  coord_cartesian(xlim = c(7, 15), ylim = c(0, 15)) + 
+  labs(
+    x = "Annual income (log $)",
+    y = "Credit utilization (log $)",
+    title = paste("Model fit with sample size of ", n, " people", sep = "")
+  ) + 
+  theme(title = element_text(size = 14, face = "bold"))
+```
+
+:::
+
+::: column
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+#| cache: true
+set.seed(2345)
+
+subsample |>
+  specify(log_cred ~ log_inc) |>
+  generate(reps = 500, type = "bootstrap") |>
+  fit() |>
+  filter(term == "log_inc") |>
+  ggplot(aes(x = estimate)) + 
+  geom_histogram() + 
+  coord_cartesian(xlim = c(-20, 20)) + 
+  labs(
+    title = "Bootstrap distribution for slope"
+  )
+```
+
+:::
+
+::::
+
+## Double the sample size yet again
+
+:::: columns 
+
+::: column
+
+```{r}
+#| echo: false
+#| message: false
+n = 5*2*2*2*2*2*2*2*2*2
+subsample <- loans_full_schema |>
+  drop_na(annual_income, total_credit_utilized) |>
+  filter(log(annual_income) > 0) |>
+  filter(log(total_credit_utilized) > 0) |>
+  slice_head(n = n) |>
+  mutate(
+    log_inc = log(annual_income),
+    log_cred = log(total_credit_utilized)
+  )
+
+subsample|>
+  ggplot(aes(x = log_inc, y = log_cred)) + 
+  geom_point() + 
+  geom_smooth(method = "lm") + 
+  coord_cartesian(xlim = c(7, 15), ylim = c(0, 15)) + 
+  labs(
+    x = "Annual income (log $)",
+    y = "Credit utilization (log $)",
+    title = paste("Model fit with sample size of ", n, " people", sep = "")
+  ) + 
+  theme(title = element_text(size = 14, face = "bold"))
+```
+
+:::
+
+::: column
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+#| cache: true
+set.seed(2345)
+
+subsample |>
+  specify(log_cred ~ log_inc) |>
+  generate(reps = 500, type = "bootstrap") |>
+  fit() |>
+  filter(term == "log_inc") |>
+  ggplot(aes(x = estimate)) + 
+  geom_histogram() + 
+  coord_cartesian(xlim = c(-20, 20)) + 
+  labs(
+    title = "Bootstrap distribution for slope"
+  )
+```
+
+:::
+
+::::
+
+
+## Double the sample size one more time
+
+:::: columns 
+
+::: column
+
+```{r}
+#| echo: false
+#| message: false
+n = 5*2*2*2*2*2*2*2*2*2*2
+subsample <- loans_full_schema |>
+  drop_na(annual_income, total_credit_utilized) |>
+  filter(log(annual_income) > 0) |>
+  filter(log(total_credit_utilized) > 0) |>
+  slice_head(n = n) |>
+  mutate(
+    log_inc = log(annual_income),
+    log_cred = log(total_credit_utilized)
+  )
+
+subsample|>
+  ggplot(aes(x = log_inc, y = log_cred)) + 
+  geom_point() + 
+  geom_smooth(method = "lm") + 
+  coord_cartesian(xlim = c(7, 15), ylim = c(0, 15)) + 
+  labs(
+    x = "Annual income (log $)",
+    y = "Credit utilization (log $)",
+    title = paste("Model fit with sample size of ", n, " people", sep = "")
+  ) + 
+  theme(title = element_text(size = 14, face = "bold"))
+```
+
+:::
+
+::: column
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+#| cache: true
+set.seed(2345)
+
+subsample |>
+  specify(log_cred ~ log_inc) |>
+  generate(reps = 500, type = "bootstrap") |>
+  fit() |>
+  filter(term == "log_inc") |>
+  ggplot(aes(x = estimate)) + 
+  geom_histogram() + 
+  coord_cartesian(xlim = c(-20, 20)) + 
+  labs(
+    title = "Bootstrap distribution for slope"
+  )
+```
+
+:::
+
+::::
+
+## Use all the data we have
+
+:::: columns 
+
+::: column
+
+```{r}
+#| echo: false
+#| message: false
+subsample <- loans_full_schema |>
+  drop_na(annual_income, total_credit_utilized) |>
+  filter(log(annual_income) > 0) |>
+  filter(log(total_credit_utilized) > 0) |>
+  mutate(
+    log_inc = log(annual_income),
+    log_cred = log(total_credit_utilized)
+  )
+
+subsample|>
+  ggplot(aes(x = log_inc, y = log_cred)) + 
+  geom_point() + 
+  geom_smooth(method = "lm") + 
+  coord_cartesian(xlim = c(7, 15), ylim = c(0, 15)) + 
+  labs(
+    x = "Annual income (log $)",
+    y = "Credit utilization (log $)",
+    title = paste("Model fit with sample size of ", nrow(subsample), " people", sep = "")
+  ) + 
+  theme(title = element_text(size = 14, face = "bold"))
+```
+
+:::
+
+::: column
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+#| cache: true
+set.seed(2345)
+
+boot_fits <- subsample |>
+  specify(log_cred ~ log_inc) |>
+  generate(reps = 2000, type = "bootstrap") |>
+  fit() |>
+  filter(term == "log_inc")
+
+ggplot(boot_fits, aes(x = estimate)) + 
+  geom_histogram() + 
+  coord_cartesian(xlim = c(-20, 20)) + 
+  labs(
+    title = "Bootstrap distribution for slope"
+  )
+```
+
+:::
+
+::::
+
+## Let's zoom in on that last distribution
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+
+ggplot(boot_fits, aes(x = estimate)) + 
+  geom_histogram() + 
+  labs(
+    title = "Bootstrap distribution for slope"
+  )
+```
+
+## Two observations
+
+
+- Sampling distribution gets more concentrated in one spot;
+- The shape resembles a *bell curve* more and more.
+
+These are not accidents!
+
+## The central limit theorem
+
+::: callout-tip
+## Theorem
+As your sample size gets bigger and bigger, the sampling distribution of many *statistics* (OLS slope, sample mean, sample proportion, etc) will look more and more like a *bell curve* that is concentrating around the *true value* you are trying to estimate.
+:::
+
+For the proof, take STA 240 and beyond!
+
+## Upshot
+
+- Instead of using simulation and histograms to approximate sampling and null distributions, we can use the bell curve;
+- We can use mathematical facts about the bell curve to compute confidence intervals and p-values;
+- Before computers, this was the only game in town. Nowadays, you can just simulate. The results will probably be similar, especially when the sample size is large;
+- Nevertheless, old school normal approximations are still used often, so let's talk about them.
+
+
+# The normal distribution (AKA the bell curve)
+
+## The bell curve
+
+:::: columns 
+
+::: {.column width="60%"}
+```{r}
+#| echo: false
+#| fig-asp: 0.5
+par(mar = c(5, 0.1, 0.1, 0.1))
+curve(dnorm(x), from = -4, to = 4, n = 1000, bty = "n", yaxt = "n", col = "red", lwd = 5, ylab = "", xaxt = "n", xlab = "")
+abline(h = 0, lwd = 3)
+mtext(expression(mu), side = 1, at = 0, cex = 3, line = 2)
+abline(v = 0, lty = 2, lwd = 3)
+mtext(expression(mu~" + "~sigma), side = 1, at = 1, cex = 2.5, line = 2)
+abline(v = 1, lty = 2, lwd = 3)
+mtext(expression(mu~" - "~sigma), side = 1, at = -1, cex = 2.5, line = 2)
+abline(v = -1, lty = 2, lwd = 3)
+```
+:::
+
+::: {.column width="40%"}
+Notation: $N(\mu,\,\sigma)$
+
+- $\mu$ ("mu") is the mean. Controls center;
+- $\sigma$ ("sigma") is the standard deviation. Controls spread.
+
+:::
+
+::::
+
+## The bell curve {.scrollable}
+
+```{shinylive-r}
+#| standalone: true
+#| viewerHeight: 500
+
+library(shiny)
+
+ui <- fluidPage(
+  titlePanel("The normal distribution"),
+  sidebarLayout(
+    sidebarPanel(
+      sliderInput(
+        inputId = "mu",
+        label = "Mean (μ)",
+        min = -5,
+        max = 5,
+        value = 0,
+        step = 0.1
+      ),
+    
+      sliderInput(
+        inputId = "sigma",
+        label = "Standard deviation (σ)",
+        min = 0.5,
+        max = 3,
+        value = 1,
+        step = 0.1
+      )
+    ),
+    
+    mainPanel(
+      plotOutput("density_plot")
+    )
+  )
+)
+
+server <- function(input, output) {
+
+  output$density_plot <- renderPlot({
+
+    x <- seq(-10, 10, length.out = 1000)
+    y <- dnorm(x, mean = input$mu, sd = input$sigma)
+
+    plot(
+      x, y,
+      type = "l",
+      col = "steelblue",
+      lwd = 3,
+      xlim = c(-10, 10),
+      ylim = c(0, 0.85),
+      xlab = "x",
+      ylab = "Density",
+      main = paste0("N(", input$mu, ", ", input$sigma, ")")
+    )
+
+    polygon(
+      c(x, rev(x)),
+      c(y, rep(0, length(y))),
+      col = adjustcolor("steelblue", alpha.f = 0.2),
+      border = NA
+    )
+
+    #abline(v = input$mu, col = "firebrick", lty = 2, lwd = 2)
+
+  })
+
+}
+
+shinyApp(ui, server)
+
+```
+
+## The 68–95–99.7 rule
+
+![](images/17/er6895997.png){fig=align="center"}
+
+## Let's practice!
+
+(in the container)
+
+
+# Inference with normal approximations (instead of simulation)
+
+## The main idea
+
+The central limit theorem (CLT) says that if our sample size ($n$) is "large enough," then our estimate of the slope ($b_1$) varies across datasets according to 
+
+$$
+N(\text{mean} = \beta_1,\,\text{sd}=\text{SE})
+$$
+
+- $\beta_1$ is the "true value" of the slope. Gosh we wish we knew it. It's the ideal but unknown reference point that our estimates are wiggling around;
+- "SE" stands for "standard error." It's just special vocabulary for the standard deviation of a sampling distribution. We'll worry about how it's calculated later.
+
+## The standard error {.medium}
+
+$$
+N(\text{mean} = \beta_1,\,\text{sd}=\text{SE})
+$$
+
+The standard error measures the spread of the sampling distribution, which communicates uncertainty about the estimate. SE higher bad; SE lower good.
+
+The value of the SE is influenced by two factors:
+
+- the variability of the data: the more "all over the place" your data are, the less reliable the estimates, so SE goes up;
+- sample size: the more (less) data you have, the lower (higher) the SE.
+
+So, the SE is a tug-of-war between the noisiness of the data and how much of it you have.
+
+## Approximation
+
+$$
+N(\text{mean} = \beta_1,\,\text{sd}=\text{SE})
+$$
+
+- Using this is just as much an approximation as simulation + histogram;
+- The bell curve only works for $n$ "large enough;" 
+- Both $\beta_1$ and SE are unknown. They need to be approximated from the data;
+    - For $\beta_1$, we naturally use $b_1$;
+    - Don't worry about SE just yet. For now, be content that the computer can estimate it...
+
+## The standard error
+
+It's been staring us in the face the entire time:
+
+```{r}
+linear_reg() |>
+  fit(mpg ~ wt, data = mtcars) |>
+  tidy()
+```
+
+So how do we use it for interval estimation and hypothesis testing?
+
+
+## Back to the containers!
+
+
+
+
+
+
+
+
+
