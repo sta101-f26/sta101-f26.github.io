@@ -1,0 +1,1791 @@
+---
+title: "Final Exam Study Guide"
+---
+
+```{r}
+#| label: load-packages
+#| message: false
+#| echo: false
+
+library(tidyverse)
+library(tidymodels)
+library(knitr)
+library(scales)
+library(conflicted)
+library(palmerpenguins)
+library(openintro)
+library(glue)
+conflicts_prefer(
+  dplyr::select(),
+  dplyr::filter(),
+  palmerpenguins::penguins
+)
+```
+
+Our final exam will take place on Thursday December 10 from 2pm to 5pm in Social Sciences 139 (our usual classroom). Here's what you should know about it:
+
+- **What's the format?** It's a traditional pencil-and-paper exam. The questions will be a mix of multiple choice and free response;
+- **How long will it take?** You have 3 hours to complete the exam, but on average the exam is not *intended* to take the full 3 hours;
+- **What resources are allowed?** You are only allowed both sides of a single 8.5" x 11" sheet of notes created by you and you only. You can create the notesheet using any method that you prefer;
+- **Will we be writing code on the exam?** No. However, you may be asked to analyze and interpret the *output* of some code, and so being able to *read* the code that generated the output could be helpful;
+- **What skills will be emphasized?** I care most about your visual intuition and conceptual understanding, so you should sweep through all of the lectures, find every *picture* we ever dissected, and make sure you understand every detail of it;
+- **What topics will be covered?** All of the lecture content from 8/27 through 11/19 is fair game for the exam;
+- **Should I study the textbook, the lecture videos, or the tutorials?** Maybe if you have time, but you should not prioritize them. In approximate order of importance, you should prioritize studying this guide, the midterm study guide, the midterm exam, the lecture notes, the solutions to the in-class demos (so-called AEs), the homework and lab solutions. If you have more time to study after all of that, then the first thing I would suggest is sampling some of the odd-numbered exercises at the end of the [textbook](https://openintrostat.github.io/ims/) chapters. The answers to these exercises are in the book, and they do not involve code: just concepts, interpretation, etc;
+    - **Note**: if you do dip into the textbook, videos, or tutorials, and you encounter a topic that *never appeared* in any of the lectures, labs, or homeworks, then you are not responsible for it;
+- **One more thing:** don’t waste your time studying the details of any specific applications or datasets we’ve seen (eg. penguins, Bechdel, Card and Krueger, etc). Real datasets will of course be discussed on the exam, but everything you need to know about them will be introduced from scratch within the exam as if you had never seen them before.
+
+Below are extra practice problems to help you prepare (solutions posted on 12/7), but because the exam is cumulative, the [study guide](/exam/midterm-guide.html) for the midterm and the midterm itself remain relevant to study.
+
+::: callout-tip
+## Try this
+
+Attempt all of the problems below *without resources*. Make note of your pain points and blind spots along the way. That might give you an idea of the stuff you would benefit from if you had it on a cheat sheet.
+:::
+
+
+
+# Concepts and main ideas
+
+```{r}
+#| include: false
+q_no <- 1
+```
+
+### Question `{r} q_no` 
+
+Can you define these terms?
+
+a. computational reproducibility;
+a. scientific replicability;
+a. observational data;
+a. quantile;
+a. ROC curve;
+a. discernibility level;
+a. sampling uncertainty;
+a. bootstrap distribution;
+a. null distribution;
+a. p-value;
+a. type 1 error;
+a. type 2 error.
+
+# Visual understanding 
+
+```{r}
+#| include: false
+q_no <- q_no + 1
+```
+
+### Question `{r} q_no`
+
+Here is a boxplot for a list of numbers I made up:
+
+```{r}
+#| echo: false
+set.seed(8675309)
+
+df <- tibble(
+  x = 2 + c(rnorm(100), rnorm(10, 2), rnorm(1, 5))
+)
+```
+
+
+```{r}
+#| fig-asp: 0.5
+#| echo: false
+
+stats <- df |>
+  summarise(
+    q1  = quantile(x, .25),
+    med = median(x),
+    q3  = quantile(x, .75),
+    iqr = IQR(x),
+    max = max(x),
+    min = min(x)
+  )
+
+box_width <- .25
+iqr_y <- -box_width/2 - 0.05
+
+annotations <- tibble(
+  x = c(stats$min, stats$q1, stats$med, stats$q3, stats$q3 * 1.1, stats$max),
+  y = c(0.1, 0.175, 0.175, 0.175, iqr_y, 0.1),
+  text = c("I", "II", "III", "IV", "V", "VI")
+)
+
+
+
+ggplot(df, aes(x = x)) +
+  geom_boxplot(width = box_width) +
+  ylim(-0.2, 0.2) +
+  geom_segment(
+    data = stats,
+    aes(x = q1, xend = q3, y = 0.75, yend = 0.75),
+    y = iqr_y, yend = iqr_y,
+    arrow = arrow(ends = "both", length = unit(.15, "cm")),
+    linewidth = 1
+  ) +
+  geom_point(
+    data = stats,
+    aes(x = max, y = 0),
+    shape = 21, size = 10, stroke = 1.2,
+    fill = NA, colour = "red"
+  ) +
+  geom_point(
+    data = stats,
+    aes(x = min, y = 0),
+    shape = 21, size = 10, stroke = 1.2,
+    fill = NA, colour = "red"
+  ) + 
+  geom_text(
+    data = annotations,
+    aes(x = x, y = y, label = text),
+    size = 5
+  )
+
+#q_no <- q_no + n_opt
+
+```
+
+
+Here are a bunch of summary statistics for those numbers:
+
+:::: {layout="[0.4, -0.1, 0.5]" fig-pos="H"}
+
+:::{#firstcol}
+
+**Code**:
+
+```
+df |>
+  summarize(
+    a = quantile(x, 0.75),
+    b = mean(x),
+    c = quantile(x, 0.5),
+    d = quantile(x, 0.25),
+    e = max(x),
+    f = quantile(x, 0.90),
+    g = IQR(x),
+    h = min(x),
+    i = quantile(x, 0.65),
+  ) |>
+  round(3) |>
+  glimpse()
+```
+
+
+:::
+
+:::{#secondcol}
+
+**Output**:
+
+```{r}
+#| echo: false
+df |>
+  summarize(
+    a = quantile(x, 0.75),
+    b = mean(x),
+    c = quantile(x, 0.5),
+    d = quantile(x, 0.25),
+    e = max(x),
+    f = quantile(x, 0.90),
+    g = IQR(x),
+    h = min(x),
+    i = quantile(x, 0.65),
+  ) |>
+  round(3) |>
+  glimpse()
+```
+
+:::
+
+:::
+
+
+Match the features of the plot (numbered) to the correct summary statistic (lettered). Each feature has exactly one unique match, and not all statistics will be chosen.
+
+
+
+
+```{r}
+#| include: false
+q_no <- q_no + 1
+```
+
+### Question `{r} q_no`
+
+
+Match the histogram to the set of numerical summaries. There is exactly one unique match for each.
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+#| fig-width: 8
+#| fig-asp: 0.8
+
+set.seed(12345)
+
+n_fig <- 6
+n <- 3000
+
+d <- rbinom(n, 1, 0.75)
+
+x1 <- rnorm(n)
+x2 <- rexp(n) - 4
+x3 <- -rexp(n) + 4
+x4 <- d * rnorm(n, -3, 0.5) + (1 - d) * rnorm(n, 2, 0.5)
+x5 <- runif(n, 0, 4)
+x6 <- rnorm(n, -3, 0.4)
+
+hist_match <- tibble(
+  hist = sort(rep(c("i", "ii", "iii", "iv", "v", "vi"), n)),
+  x = c(x1, x2, x6, x4, x5, x3)
+)
+
+# plot histograms
+
+ggplot(hist_match, aes(x = x)) + 
+  geom_histogram() +
+  facet_wrap(~hist)
+
+# plot answer choices
+
+hist_match |>
+  group_by(hist) |>
+  summarize(
+    mean = mean(x),
+    median = median(x),
+    `standard deviation` = sd(x)
+  ) |>
+  slice(sample(1:n())) |>
+  add_column(
+    choice = c("a", "b", "c", "d", "e", "f")
+  ) |>
+  relocate(choice) |>
+  select(!hist) |>
+  knitr::kable(digits = 1)
+```
+
+```{r}
+#| include: false
+q_no <- q_no + 1
+```
+
+### Question `{r} q_no`
+
+
+```{r}
+#| echo: false
+set.seed(1234567)
+my_colors <- c("red", "blue", "forestgreen")
+subsamps <- c(10, 20, 35)
+b0 <- 12 + c(2, 6, -3)
+b1 <- c(1, 5, -0.2)
+
+y <- c()
+x <- c()
+cl <- c()
+
+for(i in 1:length(my_colors)){
+  x_sub <- rnorm(subsamps[i], 4, 1)
+  y <- c(y, b0[i] + b1[i] * x_sub + rnorm(subsamps[i], 0, 1))
+  x <- c(x, x_sub)
+  cl <- c(cl, rep(my_colors[i], subsamps[i]))
+}
+
+df <- tibble(
+  x = x, y = y, color = fct_relevel(cl, my_colors)
+)
+df <- df[sample(1:nrow(df)), ]
+```
+
+Here's a nonsense dataset that I made up:
+
+```{r}
+glimpse(df)
+```
+
+Imagine you run this code:
+
+```{r}
+#| eval: false
+linear_reg() |>
+  fit(y ~ x + color, df) |>
+  tidy()
+```
+
+The output would be a lil' table like this:
+
+::: {.center-table}
+| `term` | `estimate` | 
+|---------|:-----|
+| `(Intercept)`      | $b_0$   |   
+| `x`     | $b_1$  |  
+| `colorblue`       | $b_2$   |   
+| `colorforestgreen`       | $b_3$    |   
+:::
+
+A plot of the model fit might look something like this:
+
+```{r}
+#| fig-asp: 1
+#| echo: false
+#| fig-align: center
+
+add_slope_wedge <- function(intercept, slope, x0,
+                            run = NULL,       # horizontal length of wedge
+                            cex = 1,          # text size
+                            col = "black",
+                            lwd = 2,
+                            label = TRUE) {
+
+  # If run not supplied, choose something that looks reasonable
+  if (is.null(run)) {
+    usr <- par("usr")              # current plot limits
+    run <- 0.08 * (usr[2] - usr[1])
+  }
+  
+  # Point on the line where wedge attaches
+  y0 <- intercept + slope * x0
+  
+  # End of horizontal "run"
+  x1 <- x0 + run
+  y1 <- y0
+  
+  # Vertical "rise"
+  rise <- slope * run
+  x2 <- x1
+  y2 <- y1 + rise
+  
+  # Draw the triangle edges
+  segments(x0, y0, x1, y1, col = col, lwd = lwd)  # run
+  segments(x1, y1, x2, y2, col = col, lwd = lwd)  # rise
+  segments(x0, y0, x2, y2, col = col, lwd = lwd)  # hypotenuse (optional but nice)
+  
+  # Optional labels
+  if (label) {
+    text((x0 + x1)/2, y0, "run", pos = 1, cex = cex, col = col)
+    text(x1, (y1 + y2)/2, "rise", pos = 4, cex = cex, col = col)
+  }
+}
+
+my_fit <- linear_reg() |>
+  fit(y ~ x + color, df) |>
+  tidy()
+
+cepts <- c(my_fit$estimate[1], my_fit$estimate[1] + my_fit$estimate[3], my_fit$estimate[1] + my_fit$estimate[4])
+slope <- my_fit$estimate[2]
+
+plot(x, y, col = cl, pch = 19, xaxt = "n", yaxt = "n", bty = "n", xlim = c(-4, 1.4 * max(x)), ylim = c(-5, max(y)), cex = 1)
+add_slope_wedge(cepts[1], slope, 7, label = FALSE)
+add_slope_wedge(cepts[2], slope, 7, label = FALSE)
+add_slope_wedge(cepts[3], slope, 7, label = FALSE)
+abline(v = 0, lwd = 2)
+abline(h = 0, lwd = 2)
+abline(a = cepts[1], b = slope, col = my_colors[1], lwd = 2)
+abline(a = cepts[2], b = slope, col = my_colors[2], lwd = 2)
+abline(a = cepts[3], b = slope, col = my_colors[3], lwd = 2)
+points(numeric(length(cepts)), 
+       cepts, 
+       cex = 2, pch = 19)
+arrows(-1, 0.95 * cepts[2] + slope * (-1), -1, 1.1 * cepts[1] + slope * (-1), lwd = 2, code = 3)
+arrows(-1, 0.95 * cepts[1] + slope * (-1), -1, 1.1 * cepts[3] + slope * (-1), lwd = 2, code = 3)
+arrows(-3, 0.95 * cepts[2] + slope * (-3), -3, 1.1 * cepts[3] + slope * (-3), lwd = 2, code = 3)
+
+
+#text(0.5, 1.5 + cepts[2] + slope * 0.5, "IV")
+
+text(-4, 0.5*cepts[1] + 0.5*cepts[2], "I")
+text(-2, 0.5*cepts[1] + 0.5*cepts[2], "II")
+text(-2, 0.5*cepts[1] + 0.5*cepts[3], "III")
+
+text(0.5, 1.5 + cepts[2] + slope * 0.5, "IV")
+text(0.5, 1.5 + cepts[1] + slope * 0.5, "V")
+text(0.5, 1.5 + cepts[3] + slope * 0.5, "VI")
+
+text(7.5, cepts[2] + slope * 7 - 2, "VII")
+text(7.5, cepts[1] + slope * 7 - 2, "VIII")
+text(7.5, cepts[3] + slope * 7 - 2, "IX")
+```
+
+Match the labeled features of the plot to the correct quantity listed below:
+
+a. $b_0$
+a. $b_1$
+a. $b_2$
+a. $b_3$
+a. $|b_0|$
+a. $|b_1|$
+a. $|b_2|$
+a. $|b_3|$
+a. $b_0 + b_1$
+a. $b_0 + b_2$
+a. $b_0 + b_3$
+a. $b_1 + b_2$
+a. $b_1 + b_3$
+a. $b_2 + b_3$
+a. $b_2 - b_3$
+
+**Note**: Some of these quantities might go unused, and some might be used more than once.
+
+
+```{r}
+#| include: false
+q_no <- q_no + 1
+```
+
+### Question `{r} q_no`
+
+```{r}
+#| echo: false
+set.seed(1234567)
+my_colors <- c("red", "blue", "forestgreen")
+my_shapes <- c("square", "circle", "triangle")
+my_codes <- 15:17
+lookup <- setNames(my_codes, my_shapes)
+subsamps <- c(35, 20, 15)
+b0 <- 10 + c(0, 40, 15)
+b1 <- c(2, -2, 1)
+
+y <- c()
+x <- c()
+cl <- c()
+
+for(i in 1:length(my_shapes)){
+  x_sub <- rnorm(subsamps[i], 4, 1)
+  y <- c(y, b0[i] + b1[i] * x_sub + rnorm(subsamps[i], 0, 1.5))
+  x <- c(x, x_sub)
+  cl <- c(cl, rep(my_shapes[i], subsamps[i]))
+}
+
+df <- tibble(
+  x = x, y = y, shape = fct_relevel(cl, my_shapes)
+)
+df <- df[sample(1:nrow(df)), ]
+```
+
+Here's another nonsense dataset that I made up:
+
+```{r}
+glimpse(df)
+```
+
+Imagine you run this code:
+
+```{r}
+#| eval: false
+linear_reg() |>
+  fit(y ~ x * shape, df) |>
+  tidy()
+```
+
+The output would be a lil' table like this:
+
+::: {.center-table}
+| `term` | `estimate` | 
+|---------|:-----|
+| `(Intercept)`      | $b_0$   |   
+| `x`     | $b_1$  |  
+| `shapecircle`       | $b_2$   |   
+| `shapetriangle`       | $b_3$    |  
+| `x:shapecircle`       | $b_4$    |   
+| `x:shapetriangle`       | $b_5$    |   
+:::
+
+
+
+A plot of the model fit might look something like this:
+
+```{r}
+#| fig-asp: 0.8
+#| echo: false
+#| fig-align: center
+
+add_slope_wedge <- function(intercept, slope, x0,
+                            run = NULL,       # horizontal length of wedge
+                            cex = 1,          # text size
+                            col = "black",
+                            lwd = 2,
+                            label = TRUE) {
+
+  # If run not supplied, choose something that looks reasonable
+  if (is.null(run)) {
+    usr <- par("usr")              # current plot limits
+    run <- 0.08 * (usr[2] - usr[1])
+  }
+  
+  # Point on the line where wedge attaches
+  y0 <- intercept + slope * x0
+  
+  # End of horizontal "run"
+  x1 <- x0 + run
+  y1 <- y0
+  
+  # Vertical "rise"
+  rise <- slope * run
+  x2 <- x1
+  y2 <- y1 + rise
+  
+  # Draw the triangle edges
+  segments(x0, y0, x1, y1, col = col, lwd = lwd)  # run
+  segments(x1, y1, x2, y2, col = col, lwd = lwd)  # rise
+  segments(x0, y0, x2, y2, col = col, lwd = lwd)  # hypotenuse (optional but nice)
+  
+  # Optional labels
+  if (label) {
+    text((x0 + x1)/2, y0, "run", pos = 1, cex = cex, col = col)
+    text(x1, (y1 + y2)/2, "rise", pos = 4, cex = cex, col = col)
+  }
+}
+
+my_fit <- linear_reg() |>
+  fit(y ~ x * shape, df) |>
+  tidy()
+
+cepts <- c(my_fit$estimate[1], my_fit$estimate[1] + my_fit$estimate[3], my_fit$estimate[1] + my_fit$estimate[4])
+slopes <- c(my_fit$estimate[2], my_fit$estimate[2] + my_fit$estimate[5], my_fit$estimate[2] + my_fit$estimate[6])
+slope <- my_fit$estimate[2]
+
+par(mar = c(4, 4, 0.1, 0.1))
+
+plot(x, y, pch = unname(lookup[cl]), xaxt = "n", yaxt = "n", bty = "n", xlim = c(-5, 1.1 * max(x)), ylim = c(-5, 1.3 * max(y)), cex = 1)
+add_slope_wedge(cepts[1], slopes[1], -5, label = FALSE)
+add_slope_wedge(cepts[2], slopes[2], -5, label = FALSE)
+add_slope_wedge(cepts[3], slopes[3], -5, label = FALSE)
+abline(v = 0, lwd = 2)
+abline(h = 0, lwd = 2)
+abline(a = cepts[1], b = slopes[1], lwd = 2)
+abline(a = cepts[2], b = slopes[2], lwd = 2)
+abline(a = cepts[3], b = slopes[3], lwd = 2)
+points(numeric(length(cepts)), 
+       cepts, 
+       cex = 2, pch = 19)
+
+segments(rep(-300, length(cepts)), cepts, numeric(length(cepts)), cepts, lty = 2)
+
+arrows(-3, cepts[2], -3, cepts[1], lwd = 2, code = 3) # big arrow
+arrows(-1, cepts[1], -1, 0.95 * cepts[3] + slopes[3] * (-1), lwd = 2, code = 3) # bottom arrow
+arrows(-1, 0.95 * cepts[2] + slopes[2] * (-1), -1, 1.1 * cepts[3] + slopes[3] * (-1), lwd = 2, code = 3)
+
+#text(-5, 3 + cepts[1] + slopes[1] * (-5), paste0(q_no + 3))
+#text(-5, -3 + cepts[2] + slopes[2] * (-5), paste0(q_no + 1))
+#text(-5, -3 + cepts[3] + slopes[3] * (-5), paste0(q_no + 2))
+
+#text(-3.5, (cepts[2] + cepts[3]) / 2, paste0(q_no + 4))
+
+#text(-1.75, (cepts[2] + cepts[3]) / 2, paste0(q_no + 5))
+#text(-1.75, (cepts[1] + cepts[3]) / 2, paste0(q_no + 6))
+
+#text(0.5, 2 + cepts[2] + slope * 0.5, paste0(q_no + 7))
+#text(0.5, 2 + cepts[3] + slope * 0.5, paste0(q_no + 8))
+#text(0.5, 2 + cepts[1] + slope * 0.5, paste0(q_no + 9))
+
+#q_no <- q_no + 9
+
+text(-5, 3 + cepts[1] + slopes[1] * (-5), "III")
+text(-5, -3 + cepts[2] + slopes[2] * (-5), "I")
+text(-5, -3 + cepts[3] + slopes[3] * (-5), "II")
+
+text(-3.5, (cepts[2] + cepts[3]) / 2, "IV")
+
+text(-1.75, (cepts[2] + cepts[3]) / 2, "V")
+text(-1.75, (cepts[1] + cepts[3]) / 2, "VI")
+
+text(0.5, 2 + cepts[2] + slope * 0.5, "VII")
+text(0.5, 2 + cepts[3] + slope * 0.5, "VIII")
+text(0.5, 2 + cepts[1] + slope * 0.5, "IX")
+
+```
+
+Match the labeled features of the plot to the correct quantity listed below:
+
+
+:::: {layout="[0.4, -0.1, 0.5]" fig-pos="H"}
+
+:::{#firstcol}
+
+a. $b_0$
+b. $b_1$
+c. $b_2$
+d. $b_3$
+e. $b_0 + b_1$
+f. $b_0 + b_2$
+g. $b_0 + b_3$
+h. $b_0 + b_4$
+i. $b_0 + b_5$
+j. $b_1 + b_2$
+k. $b_1 + b_3$
+l. $b_1 + b_4$
+m. $b_1 + b_5$
+
+
+:::
+
+:::{#secondcol}
+
+n. $b_2 + b_3$
+o. $b_2 + b_4$
+p. $b_2 + b_5$
+q. $b_3 + b_4$
+r. $b_3 + b_5$
+s. $b_4 + b_5$
+t. $b_0 - b_2$
+u. $b_0 - b_3$
+v. $b_2 - b_0$
+w. $b_2 - b_3$
+x. $b_3 - b_0$
+y. $b_3 - b_2$
+z. $b_0 + b_2 + b_3$
+
+:::
+
+:::
+
+
+
+Each numbered feature has exactly one unique match, and not all of the quantities listed above will be chosen.
+
+
+```{r}
+#| include: false
+q_no <- q_no + 1
+```
+
+### Question `{r} q_no`
+
+```{r}
+#| echo: false
+email <- email |> relocate(spam, exclaim_mess)
+```
+
+
+Recall the dataset on spam emails:
+
+```{r}
+#| echo: true
+email
+```
+
+Here is a regression model trained on all of these data:
+
+```{r}
+#| echo: true
+#| warning: false
+#| message: false
+log_fit <- logistic_reg() |>
+  fit(spam ~ ., data = email)
+```
+
+The *in-sample* predictions of the model are here:
+
+```{r}
+#| echo: true
+email_aug <- augment(log_fit, email)
+email_aug
+```
+
+To see how well the model did, we can compute the classification error rates for different thresholds and summarize the results with the ROC curve:
+
+```{r}
+#| echo: true
+email_roc <- roc_curve(email_aug, truth = spam, .pred_1, event_level = "second")
+```
+
+
+```{r}
+#| echo: false
+
+ggplot(email_roc, aes(x = 1 - specificity, y = sensitivity)) +
+  geom_path() +
+  annotate("point", x = c(0.0, 0.0819, 0.229, 1.0), 
+                    y = c(0.0, 0.531, 0.872, 1.0), 
+                    size = 5) + 
+  annotate("text", x = c(0.0 + 0.1, 0.2, 0.35, 1.0), 
+                   y = c(0.0, 0.5, 0.872, 1.0 - 0.1), 
+                   label = c("I", "II", "III", "IV"), 
+                   size = 5) +
+  geom_abline(lty = 3) +
+  coord_equal() + 
+  labs(
+    x = "1 - specificity",
+    y = "sensitivity"
+  )
+```
+
+
+Match the point on the ROC curve to the threshold that was used to compute it. 
+
+
+a. 
+
+```{r}
+#| echo: true
+email_aug |>
+  mutate(.pred_class = if_else(.pred_1 <= 0.25, 0, 1)) |>
+  count(spam, .pred_class) |> group_by(spam) |> mutate(prop = n / sum(n))
+```
+
+b. 
+
+```{r}
+#| echo: true
+email_aug |>
+  mutate(.pred_class = if_else(.pred_1 <= 0.0, 0, 1)) |>
+  count(spam, .pred_class) |> group_by(spam) |> mutate(prop = n / sum(n))
+```
+
+c. 
+
+```{r}
+#| echo: true
+email_aug |>
+  mutate(.pred_class = if_else(.pred_1 <= 1.00, 0, 1)) |>
+  count(spam, .pred_class) |> group_by(spam) |> mutate(prop = n / sum(n))
+```
+
+d.
+
+```{r}
+#| echo: true
+email_aug |>
+  mutate(.pred_class = if_else(.pred_1 <= 0.1, 0, 1)) |>
+  count(spam, .pred_class) |> group_by(spam) |> mutate(prop = n / sum(n))
+```
+
+
+
+
+# Stat doctor 
+
+Recall the Pokémon data:
+
+```{r}
+#| message: false
+pokemon <- read_csv("data/pokemon.csv") |>
+  mutate(
+    is_legendary = as_factor(is_legendary)
+  )
+
+glimpse(pokemon)
+```
+
+In 1999 my mom took me to see [*Pokémon: The First Movie*](https://en.wikipedia.org/wiki/Pokémon:_The_First_Movie) in the theater, but apart from that, I don't really know that much about Pokémon. At some point in the recent past, my little brother informed me that the new generations of Pokémon include a fellow named Garbodor:
+
+![](images/garbodor.jpg){fig-align="center"}
+
+With all due respect to Garbodor, this news did somewhat blunt my interest in Pokémon going forward. 
+
+Anyway, below are several failed attempts at interpreting statistical results for these data. Diagnose the problem and fix it if possible.
+
+
+```{r}
+#| include: false
+q_no <- q_no + 1
+```
+
+### Question `{r} q_no`
+
+```{r}
+observed_fit <- pokemon |>
+  specify(speed ~ defense) |>
+  fit()
+
+observed_fit
+```
+
+> A Pokémon with speed of 0 will have defense of 69.66.
+
+```{r}
+#| include: false
+q_no <- q_no + 1
+```
+
+### Question `{r} q_no`
+
+```{r}
+logistic_fit <- logistic_reg() |>
+  fit(is_legendary ~ hp + attack + defense, pokemon)
+
+tidy(logistic_fit)
+```
+
+> A one unit increase in hp is associated with a 0.027 increase in the probability that the Pokémon is not legendary, on average.
+
+```{r}
+#| include: false
+q_no <- q_no + 1
+```
+
+### Question `{r} q_no`
+
+```{r}
+logistic_fit |>
+  augment(pokemon) |>
+  roc_auc(
+    truth = is_legendary, 
+    .pred_TRUE, 
+    event_level = "second"
+  )
+```
+
+> About 85% of the variation in the response is explained by the model.
+
+```{r}
+#| include: false
+q_no <- q_no + 1
+```
+
+### Question `{r} q_no`
+
+```{r}
+set.seed(12345)
+
+pokemon |>
+  specify(speed ~ defense) |>
+  generate(reps = 500, type = "bootstrap") |>
+  fit() |>
+  get_confidence_interval(
+    point_estimate = observed_fit,
+    level = 0.9,
+    type = "percentile"
+  ) |>
+  filter(term == "defense")
+```
+
+> We are confident that 95% of our data lies between -0.065 and 0.046.
+
+```{r}
+#| include: false
+q_no <- q_no + 1
+```
+
+### Question `{r} q_no`
+
+```{r}
+set.seed(24601)
+
+pokemon |>
+  specify(speed ~ defense) |>
+  hypothesize(null = "independence") |>
+  generate(reps = 500, type = "permute") |>
+  fit() |>
+  get_p_value(obs_stat = observed_fit, direction = "two-sided")
+
+```
+
+> The probability that the null hypothesis is true (meaning `defense` and `speed` are uncorrelated) is about 53%.
+
+```{r}
+#| include: false
+q_no <- q_no + 1
+```
+
+### Question `{r} q_no`
+
+> Because the p-value is greater than 50%, we reject the alternative hypothesis. 
+
+
+# Holiday movies
+
+
+
+```{r}
+#| include: false
+holiday_movies <- read_csv("data/holiday-movies.csv")
+```
+
+Happy (almost) holidays!
+
+A team of five data scientists is working together to explore, model, and make inferences about holiday movies using a dataset on `{r} nrow(holiday_movies)` holiday movies; movies with "holiday", "Christmas", "Hanukkah", or "Kwanzaa" (or variants thereof) in their title.
+Each member of the team is responsible for a different part of the analysis.
+The data come from the Internet Movie Database (IMDb).
+The data frame is called `holiday_movies` and it contains the variables described in the table below.
+
+| Variable | Description |
+|:-----------------|:-----------------------------------------------------|
+| `id` | IMDb ID of movie |
+| `title_type` | Type of the title (Feature Film or TV Movie) |
+| `title` | Title used on promotional materials at the point of release |
+| `year` | Release year of a title |
+| `runtime` | Primary runtime of the title, in minutes |
+| `genre` | Primary genre associated with the title |
+| `score` | Weighted average of all the individual user ratings on IMDb |
+| `num_votes` | Number of votes the title has received on IMDb |
+| `christmas` | Whether the title includes "christmas", "xmas", "x mas", etc. |
+| `hanukkah` | Whether the title includes "hanukkah", "chanukah", etc. |
+| `kwanzaa` | Whether the title includes "kwanzaa" |
+| `holiday` | Whether the title includes the word "holiday" |
+
+: {tbl-colwidths="\[20,80\]"}
+
+
+
+A peek at the data is shown below.
+
+```{r}
+holiday_movies
+```
+
+
+
+
+
+
+```{r}
+#| include: false
+q_no <- q_no + 1
+
+```
+
+### Question `{r} q_no` 
+
+
+
+A team member is working on inference, focusing on comparing `score`s between Feature Films and TV Movies using the full dataset.
+They use the full dataset for their analysis.
+Answer the questions in this part for this team member's portion of the analysis.
+
+```{r}
+#| include: false
+holiday_means <- holiday_movies |>
+  group_by(title_type) |>
+  summarize(mean_score = mean(score))
+
+holiday_ff_mean <- holiday_means |> 
+  filter(title_type == "Feature Film") |> 
+  pull(mean_score) |> 
+  round(2)
+
+holiday_tv_mean <- holiday_means |> 
+  filter(title_type == "TV Movie") |> 
+  pull(mean_score) |> 
+  round(2)
+```
+
+The density curves below show the distributions of `score`s in Feature Films and TV Movies.
+The means are overlaid on these distributions: a mean score of `{r} holiday_ff_mean` for Feature Films and a mean score of `{r} holiday_tv_mean` for TV Movies.
+The observed difference between these scores (TV Movies - Feature Films) is `{r} holiday_tv_mean - holiday_ff_mean`.
+
+```{r}
+#| echo: false
+#| fig-asp: 0.45
+#| fig-width: 8
+ggplot(
+  holiday_movies,
+  aes(x = score, fill = title_type, color = title_type)
+  ) +
+  geom_density(alpha = 0.5) +
+  scale_fill_manual(
+    values = c("Feature Film" = "black", "TV Movie" = "gray70")
+  ) +
+  scale_color_manual(
+    values = c("Feature Film" = "black", "TV Movie" = "gray70")
+  ) +
+  annotate(
+    geom = "segment",
+    x = holiday_ff_mean, xend = holiday_ff_mean,
+    y = 0, yend = 0.6,
+    color = "black", linewidth = 1.5
+  ) +
+  annotate(
+    geom = "label",
+    x = holiday_ff_mean - 2.5, y = 0.55,
+    label = glue('Mean score for\nFeature Films: {holiday_ff_mean}'),
+    color = "black", fill = "white", size = 4
+  ) +
+  annotate(
+    geom = "segment",
+    x = holiday_tv_mean, xend = holiday_tv_mean,
+    y = 0, yend = 0.6,
+    color = "gray70", linewidth = 1.5
+  ) +
+  annotate(
+    geom = "label",
+    x = holiday_tv_mean + 2.2, y = 0.55,
+    label = glue('Mean score for\nTV Movies: {holiday_tv_mean}'),
+    color = "black", fill = "gray70", alpha = 0.5, size = 4
+  ) +
+  coord_cartesian(clip = "off") +
+  scale_x_continuous(limits = c(0, 10.5)) +
+  labs(y = NULL)
+```
+
+
+
+
+
+
+
+A bootstrap distribution of the difference between the mean scores of holiday TV Movies and Feature Films is generated using the code below:
+
+```{r}
+set.seed(1234)
+
+boot_dist <- holiday_movies |>
+  specify(score ~ title_type) |>
+  generate(reps = 1000, type = "bootstrap") |>
+  fit()
+```
+
+
+```{r}
+#| include: false
+ci <- boot_dist |>
+  ungroup() |>
+  filter(term == "title_typeTV Movie") |>
+  summarize(
+    lower = quantile(estimate, 0.025),
+    upper = quantile(estimate, 0.975),
+  )
+```
+
+The plot below visualizes the bootstrap distribution.
+The 95% confidence interval is (0.442, 0.670).
+The bounds for this interval are overlaid on the plot.
+
+```{r}
+#| echo: false
+#| fig-asp: 0.5
+boot_dist |>
+  ungroup() |>
+  filter(term == "title_typeTV Movie") |>
+  ggplot(aes(x = estimate)) +
+  geom_histogram(binwidth = 0.05, color = "gray") +
+  scale_x_continuous(breaks = round(seq(-0.6, 0.6, 0.1), 1)) +
+  scale_y_continuous(breaks = seq(0, 300, 50)) +
+  geom_vline(xintercept = c(ci$lower, ci$upper), linewidth = 1.5)
+```
+
+Noting that this guide is written in Quarto with all figures and tables produced with code, which of the following is [**TRUE**]{.underline} about this analysis?
+**Select all that apply.**
+
+a.  We are 95% confident that 44.2% to 67% of holiday movies are TV Movies.
+
+b.  The upper bound of the interval marks the 2.5th percentile of the bootstrap distribution.
+
+c.  We are 95% confident that the mean score of holiday TV Movies is 0.442 points to 0.67 points higher than holiday Feature Films.
+
+d.  If this document is rendered again, we might get slightly different values for the bounds of the confidence interval.
+
+e.  1,000 bootstrap samples were taken when constructing this confidence interval.
+    
+
+```{r}
+#| include: false
+q_no <- q_no + 1
+
+```
+
+### Question `{r} q_no` 
+
+A post in a data science blog states that holiday TV movies score discernibly differently than holiday Feature Films, on average.
+Suppose you want to evaluate this claim using a hypothesis test so you write the following code to simulate the null distribution.
+
+```{r}
+set.seed(1234)
+
+null_dist <- holiday_movies |>
+  specify(score ~ title_type) |>
+  hypothesize(null = "independence") |>
+  generate(reps = 1000, type = "permute") |>
+  fit()
+```
+
+The plot below visualizes the null distributions for the slope and intercept. Focus on the slope.
+
+```{r}
+#| echo: false
+#| fig-asp: 0.5
+visualize(null_dist)
+```
+
+Which of the following is [**TRUE**]{.underline} about this analysis?
+**Select all that apply.**
+
+a.  The null hypothesis states that the mean score of all holiday TV movies is equal to the mean score of all holiday Feature Films.    
+
+b.  The alternative hypothesis states that the mean score of all holiday TV movies is different than the mean score of all holiday Feature Films. 
+
+c.  The p-value is approximately 0.
+
+d.  The data provide discernible evidence that the mean score of all holiday TV movies is equal to the mean score of all holiday Feature Films.
+
+e.  The confidence interval from the previous question and the result of the hypothesis test in this question do not agree with each other.
+
+
+
+
+```{r}
+#| include: false
+q_no <- q_no + 1
+
+```
+
+### Question `{r} q_no` 
+
+Another team member is working on modeling, predicting `score`.
+They first split up the data into training and testing sets.
+
+```{r}
+set.seed(199)
+holiday_movies_split <- initial_split(holiday_movies)
+holiday_movies_train <- training(holiday_movies_split)
+holiday_movies_test <- testing(holiday_movies_split)
+```
+
+They then fit a model predicting `score` from `runtime` and `genre` (categorized as Comedy, Drama, Other, Animation, Family, and Romance), and name it `score_runtime_genre_fit`,
+using the training data.
+Answer the questions in this part for this team member's portion of the analysis.
+
+```{r}
+score_runtime_genre_fit <- linear_reg() |>
+  fit(score ~ runtime * genre, data = holiday_movies_train)
+```
+
+The model output for `score_runtime_genre_fit` is shown below.
+
+```{r}
+#| echo: false
+tidy(score_runtime_genre_fit) |>
+  knitr::kable(digits = 3)
+```
+
+
+
+
+Which of the following is [**true**]{.underline} about the intercept of `score_runtime_genre_fit`?
+**Select all that apply.**
+
+a.  The intercept is meaningless in context of the data.
+
+b.  Animation movies that are 0 minutes in length are predicted to score, on average, 7.327 points. 
+
+c.  All else held constant, movies that are 0 minutes in length are predicted to score, on average, 7.327 points.
+
+d.  Movies without a genre that are 0 minutes in length are predicted to score, on average, 7.327 points.
+
+e.  Keeping runtime constant, animation movies are predicted to score, on average, 7.327 points.
+
+
+
+```{r}
+#| include: false
+q_no <- q_no + 1
+
+```
+
+### Question `{r} q_no` 
+
+Fill in the blank:
+
+> Adjusted R-squared for `score_runtime_genre_fit` (the model predicting `score` from `runtime` and `genre`) \_\_\_\_\_\_\_\_\_ the adjusted R-squared of the model `score_runtime_fit` (for predicting `score` from `runtime` alone).
+
+a.  is equal to
+
+b.  is less than
+
+c.  is greater than
+
+d.  is both greater than and less than
+
+e.  cannot be compared (based on the information provided) to 
+
+
+
+
+
+```{r}
+#| include: false
+q_no <- q_no + 1
+
+```
+
+### Question `{r} q_no` 
+
+Another team member is also working on modeling, but they classifying movies as either Feature Films or TV Movies (`title_type`) based on their `runtime`, `score`, and  `num_votes`.
+Their code and output is shown below.
+
+```{r}
+# make title_type a factor
+holiday_movies <- holiday_movies |>
+  mutate(title_type = fct_relevel(title_type, "TV Movie", "Feature Film"))
+
+# split the data into training and testing
+set.seed(221)
+holiday_movies_split <- initial_split(holiday_movies)
+holiday_movies_train <- training(holiday_movies_split)
+holiday_movies_test <- testing(holiday_movies_split)
+
+# fit model to training data
+title_type_fit <- logistic_reg() |>
+  fit(title_type ~ runtime + score + num_votes, data = holiday_movies_train)
+
+# make predictions for testing data
+holiday_movies_aug <- augment(title_type_fit, new_data = holiday_movies_test)
+
+# summarize predictions
+holiday_movies_aug |>
+  count(title_type, .pred_class)
+```
+
+
+
+
+
+Which of the following is the **false positive rate** of the model for this testing set?
+
+a.  30 / (30 + 256) = `{r} round(30 / (30 + 256) , 2)` 
+
+b.  256 / (30 + 256) = `{r} round(256 / (30 + 256) , 2)`
+
+c.  95 / (95 + 78) = `{r} round(95 / (95 + 78) , 2)`
+
+d.  78 / (95 + 78) = `{r} round(78 / (95 + 78) , 2)`
+
+e.  78 / (30 + 78) = `{r} round(78 / (30 + 78) , 2)`
+
+
+
+```{r}
+#| include: false
+q_no <- q_no + 1
+
+```
+
+### Question `{r} q_no` 
+
+Suppose you fit one other model, predicting `title_type` from `runtime` and `score` only.
+You should choose this model over the original model if ...
+
+a.  it has a higher adjusted R-squared
+
+b.  it has a higher R-squared
+
+c.  it has a lower false positive rate
+
+d.  it has a higher false negative rate
+
+e.  it has a higher area under the ROC curve
+
+
+# General Social Survey
+
+The General Social Survey is a high-quality survey which gathers data on American society and opinions, conducted since 1972. This data set is a sample of 500 entries from the GSS, spanning years 1973-2018, including demographic markers and some economic variables[^1].
+
+[^1]: Note that this data is included for demonstration only, and should not be assumed to provide accurate estimates relating to the GSS. However, due to the high quality of the GSS, the unweighted data will approximate the weighted data in some analyses.
+
+```{r}
+#| echo: true
+gss
+```
+
+Suppose you want to estimate the correlation between `hours` (number of hours worked in week before survey, truncated at 89) and `age` (age at time of survey, truncated at 89).
+
+```{r}
+#| include: false
+q_no <- q_no + 1
+
+```
+
+### Question `{r} q_no` 
+
+Which of the following is the **best** estimate of the correlation between `hours` and `age`?
+
+```{r}
+ggplot(gss, aes(x = age, y = hours)) +
+  geom_point()
+```
+
+a. -0.7
+b. 0
+c. 0.9
+d. 0.6
+
+
+```{r}
+#| include: false
+q_no <- q_no + 1
+
+```
+
+### Question `{r} q_no` 
+
+
+
+Based on this bootstrap distribution, what is the approximate 95% confidence interval for the correlation between `hours` and `age`?
+
+```{r}
+#| fig-asp: 0.5
+set.seed(1234)
+boot_dist <- gss |>
+   specify(hours ~ age) |> 
+   generate(reps = 1000, type = "bootstrap") |>
+   calculate(stat = "correlation")
+```
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+
+visualize(boot_dist) +
+  scale_x_continuous(breaks = round(seq(-0.15, 0.15, 0.05),2))
+```
+
+a. (-0.15, 0.15)
+b. (-0.10, 0.10)
+c. (-0.05, 0.05)
+d. (0.05, 0.15)
+
+
+# Miscellaneous
+
+```{r}
+#| include: false
+q_no <- q_no + 1
+
+```
+
+### Question `{r} q_no` 
+
+```{r}
+#| include: false
+set.seed(1234)
+mpg <- ggplot2::mpg |>
+  mutate(
+    drv = case_when(
+      drv == "f" ~ "Front-wheel drive",
+      drv == "r" ~ "Rear-wheel drive",
+      drv == "4" ~ "Four-wheel drive"
+    )
+  ) |>
+  rename(city = cty, displacement = displ, drive = drv) |>
+  sample_n(size = nrow(ggplot2::mpg))
+```
+
+The `mpg` data frame contains fuel economy data for `{r} nrow(mpg)` cars.
+For this analysis, you will only use three variables from the data frame.
+These variables are described below.
+
+| Variable       | Description                                            |
+|:---------------|:-------------------------------------------------------|
+| `city`         | City miles per gallon                                  |
+| `displacement` | Engine displacement, in litres                         |
+| `drive`        | Type of drive train with levels `Front-wheel drive`, `Rear-wheel drive`, and `Four-wheel drive`     |
+
+: {tbl-colwidths="\[20,80\]"}
+
+A peek at the first five rows of these columns is shown below.
+
+```{r}
+#| echo: false
+mpg |> select(city, displacement, drive) |> slice_head(n = 5)
+```
+
+You fit and summarize the following model to predict city miles per gallon from engine displacement and type of drive train.
+
+```{r}
+mpg_fit <- linear_reg() |>
+  fit(city ~ displacement + drive, data = mpg)
+
+tidy(mpg_fit)
+```
+
+
+Which of the following is [**true**]{.underline} about this model?
+**Select all that apply.**
+
+a.  This model estimates different slopes for the relationship between `city` and `displacement` for cars with different types of drive train.
+
+b.  The baseline level of `drive` is `"Four-wheel drive"`.
+
+c.  The model predicts a city mileage of 23.7 miles per gallon, on average, for all cars with 0 liters of displacement.
+
+d.  This model estimates the same slope for the relationship between `city` and `displacement` for cars with different types of drive train. 
+
+e.  The model predicts a city mileage of 23.7 miles per gallon, on average, for four-wheel drive cars with 0 liters of displacement. 
+
+
+
+```{r}
+#| include: false
+q_no <- q_no + 1
+```
+
+### Question `{r} q_no` 
+
+In STA 199, you learned that in logistic regression the outcome is 0 or 1.
+For example, "win" or "loss" for the Duke Women's Basketball team in a given game.
+
+Imagine you're explaining this to a friend who asks:
+
+> "So, if the model predicts a 0.8 for a game... Does that mean the Duke Women's Basketball team will win 80% of the game?"
+
+Which of the following is the best response?
+
+a. "Yes, the model predicts the Duke Women's Basketball team will win 80% of the game."
+
+b. "No, the model predicts the probability that the Women's Basketball team wins the game is 0.8."
+
+c. "No, the model predicts that the Duke Women's Basketball team will win 8 out of 10 games."
+
+d. "Yes, the model predicts that the Duke Women's Basketball team will score 80 points in the game."
+
+e. "No, the model predicts that the Duke Women's Basketball team will win 0.8 games."
+
+
+
+
+
+
+
+
+
+```{r}
+#| include: false
+q_no <- q_no + 1
+```
+
+### Question `{r} q_no` 
+
+Consider the width of two bootstrap confidence intervals constructed based on the same sample and the same unimodal and symmetric bootstrap distribution with non-zero variability.
+One of the intervals is at the 90% confidence level and the other is at the 99% confidence level.
+The width of the 99% interval \_\_\_\_ the width of the 90% interval.
+
+a.  is smaller than
+a.  is approximately equal to
+a.  is exactly equal to
+a.  is larger than
+a.  is both smaller than and larger than
+
+
+```{r}
+#| include: false
+q_no <- q_no + 1
+```
+
+### Question `{r} q_no` 
+
+Imagine we have a cute lil' dataset with five rows and one column:
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+
+set.seed(3456789)
+original_dataset <- tibble(scores = rnorm(5))
+original_dataset
+```
+
+Which of these could be a proper bootstrap sample derived from the original dataset?
+
+| Dataset a |     |     | Dataset b |     |     | Dataset c |     |     | Dataset d |
+|-----------|-----|-----|-----------|-----|-----|-----------|-----|-----|-----------|
+|-0.515     |     |     |1.56       |     |     |-0.515     |     |     |-0.522 |
+|-0.411     |     |     |-0.411     |     |     |-0.411     |     |     | 1.12   |
+|1.56       |     |     |-0.515     |     |     |-0.411     |     |     | 1.21     |
+|-0.515     |     |     |           |     |     |1.56      |     |     | 0.68   |
+|-0.515     |     |     |           |     |     |1.56      |     |     | 0.83    |
+|           |     |     |           |     |     |0.523      |     |     |           |
+|           |     |     |           |     |     |1.56      |     |     |           |
+
+
+```{r}
+#| include: false
+q_no <- q_no + 1
+```
+
+### Question `{r} q_no` 
+
+If a histogram looks like a bell curve, then the minimum value and the maximum value of the histogram's range are how many standard deviations apart, approximately?
+
+a. 1
+a. 2
+a. 4
+a. 6
+
+```{r}
+#| include: false
+q_no <- q_no + 1
+```
+
+### Question `{r} q_no` 
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+#| fig-asp: 1
+#| fig-width: 8
+
+library(distr)
+
+# 1. centering on truth
+# 2. shrinking spread 
+# 3. bell
+
+# 1 and 2 but not 3
+# 1 and 3 but not 2
+# 2 and 3 but not 1
+# 
+# something nuts
+
+plot_clt_seq <- function(X, col_lab){
+  m = ncol(X)
+  n = nrow(X)
+  L = min(X)
+  U = max(X)
+  C = 0
+  for(j in 1:m){
+    C = max(C, max(hist(X[, j], breaks = "Scott", plot = FALSE)$density))
+  }
+  for(j in 1:m){
+    if(j == 1){
+      hist(X[, j], freq = FALSE, 
+         breaks = "Scott", 
+         yaxt = "n", 
+         main = paste("Column", col_lab), 
+         xlim = c(L, U),
+         ylim = c(0, 1.05*C))
+    }else{
+      hist(X[, j], freq = FALSE, 
+         breaks = "Scott", 
+         yaxt = "n", 
+         main = "", 
+         xlim = c(L, U),
+         ylim = c(0, 1.05*C))
+    }
+
+  }
+}
+
+par(mfcol = c(5, 4), mar = c(2, 1.5, 3, 1.5))
+set.seed(8675309)
+M <- 2 * 5000
+
+# ==============================================================================
+# doesn't become narrower
+# ==============================================================================
+
+X = matrix(0, nrow = M, ncol = 5)
+
+X[, 1] <- r(UnivarMixingDistribution(Norm(mean = -2, sd = 0.5), 
+                                     Norm(mean = -0, sd = 2),
+                                     Norm(mean = +2, sd = 0.5),
+                                     mixCoeff = c(0.4, 0.2, 0.4)))(M)
+
+X[, 2] <- r(UnivarMixingDistribution(Norm(mean = -2, sd = 0.5), 
+                                     Norm(mean = -0, sd = 2),
+                                     Norm(mean = +2, sd = 0.5),
+                                     mixCoeff = c(0.3, 0.34, 0.3)))(M)
+
+X[, 3] <- r(UnivarMixingDistribution(Norm(mean = -2, sd = 0.5), 
+                                     Norm(mean = -0, sd = 2),
+                                     Norm(mean = +2, sd = 0.5),
+                                     mixCoeff = c(0.25, 0.5, 0.25)))(M)
+
+X[, 4] <- r(UnivarMixingDistribution(Norm(mean = -2, sd = 0.5), 
+                                     Norm(mean = -0, sd = 2),
+                                     Norm(mean = +2, sd = 0.5),
+                                     mixCoeff = c(0.125, 0.75, 0.125)))(M)
+
+X[, 5] <- r(UnivarMixingDistribution(Norm(mean = -2, sd = 0.5), 
+                                     Norm(mean = -0, sd = 2),
+                                     Norm(mean = +2, sd = 0.5),
+                                     mixCoeff = c(0.005, 0.99, 0.005)))(M)
+
+plot_clt_seq(X, "a")
+
+# ==============================================================================
+# doesn't settle on true value
+# ==============================================================================
+
+X = matrix(0, nrow = M, ncol = 5)
+
+X[, 1] <- rnorm(M, mean = 20, sd = 16)
+X[, 2] <- rnorm(M, mean = -20, sd = 8)
+X[, 3] <- rnorm(M, mean = 75, sd = 4)
+X[, 4] <- rnorm(M, mean = -20, sd = 2)
+X[, 5] <- rnorm(M, mean = 60, sd = 1)
+
+plot_clt_seq(X, "b")
+
+# ==============================================================================
+# Yupp!
+# ==============================================================================
+
+X = matrix(0, nrow = M, ncol = 5)
+
+X[, 1] <- rnorm(M, -1, 16)
+X[, 2] <- rnorm(M, -.75, 8)
+X[, 3] <- rnorm(M, -0.5, 4)
+X[, 4] <- rnorm(M, -0.25, 2)
+X[, 5] <- rnorm(M, 0, 1)
+
+plot_clt_seq(X, "c")
+
+# ==============================================================================
+# doesn't become a bell
+# ==============================================================================
+
+X = matrix(0, nrow = M, ncol = 5)
+
+X[, 1] <- r(UnivarMixingDistribution(Norm(mean = -4, sd = 1), 
+                                     Norm(mean = -0, sd = 1),
+                                     Norm(mean = +4, sd = 1),
+                                     mixCoeff = c(0.1, 0.6, 0.3)))(M)
+
+X[, 2] <- r(UnivarMixingDistribution(Norm(mean = -3, sd = 3/4), 
+                                     Norm(mean = -0, sd = 3/4),
+                                     Norm(mean = +3, sd = 3/4),
+                                     mixCoeff = c(0.1, 0.6, 0.3)))(M)
+
+X[, 3] <- r(UnivarMixingDistribution(Norm(mean = -2, sd = 1/2), 
+                                     Norm(mean = -0, sd = 1/2),
+                                     Norm(mean = +2, sd = 1/2),
+                                     mixCoeff = c(0.1, 0.6, 0.3)))(M)
+
+X[, 4] <- r(UnivarMixingDistribution(Norm(mean = -1, sd = 1/3), 
+                                     Norm(mean = -0, sd = 1/3),
+                                     Norm(mean = +1, sd = 1/3),
+                                     mixCoeff = c(0.1, 0.6, 0.3)))(M)
+
+X[, 5] <- r(UnivarMixingDistribution(Norm(mean = -1, sd = 1/5), 
+                                     Norm(mean = -0, sd = 1/5),
+                                     Norm(mean = +1, sd = 1/5),
+                                     mixCoeff = c(0.1, 0.6, 0.3)))(M)
+
+plot_clt_seq(X, "d")
+```
+
+Which sequence of histograms best illustrates the behavior promised by the central limit theorem?
+
+a.  Column a
+a.  Column b
+a.  Column c
+a.  Column d
+
+```{r}
+#| include: false
+q_no <- q_no + 1
+```
+
+### Question `{r} q_no` 
+
+We run an experiment, and we wish to test the following hypotheses for the difference in the proportion between the treatment and the control group:
+
+$$
+\begin{aligned}
+\text{H}_0&: p_T-p_C=0\\
+\text{H}_A&: p_T-p_C>0
+\end{aligned}
+$$
+
+The cartoons below visualize the same null distribution (standard normal), but different possible values for the estimated difference $\hat{p}_T-\hat{p}_C$ (the vertical dotted line): 
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+#| fig-asp: 0.25
+#| fig-width: 8
+
+set.seed(23456)
+
+v <- sample(c(4, 1, 0, 2), 4, replace = FALSE)
+
+par(mfrow = c(1, 4), mar = c(3, 0.5, 3, 0.5))
+normTail(0, 1, xlim = c(-4, 4), main = "Plot a")
+abline(v = v[1], lty = 2)
+normTail(0, 1, xlim = c(-4, 4), main = "Plot b")
+abline(v =v[2], lty = 2)
+normTail(0, 1, xlim = c(-4, 4), main = "Plot c")
+abline(v = v[3], lty = 2)
+normTail(0, 1, xlim = c(-4, 4), main = "Plot d")
+abline(v = v[4], lty = 2)
+```
+
+| $p$-value                        | Which plot matches the $p$-value?                                                               |
+|------------------------------------|------------------------------------|
+| 0.0 | $\text{a} \quad\quad \text{b} \quad\quad \text{c} \quad\quad \text{d}$ |
+|                                 |                                                                                                |
+| 0.023           | $\text{a} \quad\quad \text{b} \quad\quad \text{c} \quad\quad \text{d}$ |
+|                                 |                                                                                                |
+| 0.15       | $\text{a} \quad\quad \text{b} \quad\quad \text{c} \quad\quad \text{d}$ |
+|                                 |                                                                                                |
+| 0.5          | $\text{a} \quad\quad \text{b} \quad\quad \text{c} \quad\quad \text{d}$ |
+
+```{r}
+#| include: false
+q_no <- q_no + 1
+```
+
+### Question `{r} q_no` 
+
+Which `R` command would calculate the $p$-value in Plot c?
+
+a. `pnorm(0, 0, 1, lower.tail = FALSE)`
+b. `pnorm(1, 0, 1, lower.tail = TRUE)`
+c. `pnorm(1, 0, 1, lower.tail = FALSE)`
+d. `pnorm(2, 0, 1, lower.tail = FALSE)`
+
+```{r}
+#| include: false
+q_no <- q_no + 1
+```
+
+### Question `{r} q_no` 
+
+If we tested $\text{H}_A: p_T-p_C\neq 0$ instead of testing $\text{H}_A: p_T-p_C> 0$, what is the $p$-value in Plot a?
+
+a. 0.0
+b. 0.3
+c. 0.5
+d. 1.0
+
+
+```{r}
+#| include: false
+q_no <- q_no + 1
+```
+
+### Question `{r} q_no` 
+
+Below is a funky-looking sampling distribution for some statistic. Along the horizontal axis, some of the quantiles of this distribution are indicated.
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+
+set.seed(34567890)
+M <- 5000
+x <- r(UnivarMixingDistribution(Norm(mean = -3, sd = 3/4), 
+                                     Norm(mean = -0, sd = 3/4),
+                                     Norm(mean = +2.5, sd = 3/4),
+                                     mixCoeff = c(0.1, 0.65, 0.25)))(M)
+
+par(mfrow = c(1, 1), mar = c(4, 0.5, 0.5, 0.5))
+hist(x, breaks = "Scott", freq = FALSE,
+     yaxt = "n", 
+     xaxt = "n", 
+     main = "")
+axis(1, at = quantile(x, probs = c(0.01, 0.05, 0.09, 0.5, 0.91, 0.95, 0.99)),
+     labels = c(expression(q[0.01]), 
+                expression(q[0.05]),
+                expression(q[0.09]),
+                expression(q["0.50"]),
+                expression(q[0.91]),
+                expression(q[0.95]),
+                expression(q[0.99])),
+     las = 2)
+```
+
+Which of these is a 98% confidence interval?
+
+a. $(q_{0.01},\,q_{0.91})$
+b. $(q_{0.01},\,q_{0.99})$
+c. $(q_{0.09},\,q_{0.95})$
+d. $(q_{0.05},\,q_{0.99})$
