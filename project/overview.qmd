@@ -14,7 +14,7 @@ The project is worth 20% of your overall course grade, and here is everything yo
 | Peer review | Friday November 20 @ 5pm | 5 |
 | Final presentation | Friday December 4 in lab | 35 |
 | Final report | Monday December 7 @ 5pm | 35 |
-| Peer evaluation | Monday December 7 @ 5pm | 10 |
+| Peer evaluation | Tuesday December 8 @ 5pm | 10 |
 
 
 ## Proposal
@@ -172,15 +172,14 @@ Using R + Quarto, each team will write a reproducible report summarizing their d
 
 | Total                         | 35 pts |
 |-------------------------------|--------|
-| **Introduction/Data**         | 5 pts  |
+| **Introduction/Data**         | 10 pts  |
 | **Analysis**                  | 15 pts |
 | **Discussion**                | 5 pts  |
 | **Organization + formatting** | 5 pts  |
-| **Code style + smell**        | 5 pts  |
 
-You are free to add additional sections as necessary. The report, including tables and figures, should be no more than 6 pages long (if it were printed). There is no minimum page requirement; however, you should comprehensively address all components of your analysis in the report. To check how many pages your report is, open it in your browser and go to File > Print > Save as PDF and review the number of pages. Be selective in what you include in your final write-up. The goal is to write a cohesive narrative that demonstrates a thorough and comprehensive analysis rather than to explain every step of the analysis.
+You are free to add additional sections as necessary. The report, including tables and figures, should be no more than 6 pages long (if it were printed). There is no minimum page requirement; however, you should comprehensively address all components of your analysis in the report. Be selective in what you include in your final write-up. The goal is to write a cohesive narrative that demonstrates a thorough and comprehensive analysis rather than to explain every step of the analysis.
 
-You are welcome to include an appendix with additional work at the end of the written report document; however, grading will largely be based on the content in the main body of the report. You should assume the reader will not see the material in the appendix unless prompted to view it in the main body of the report. The appendix should be neatly formatted and easy for the reader to navigate. It is not included in the 10-page limit.
+You are welcome to include an appendix with additional work at the end of the written report document; however, grading will largely be based on the content in the main body of the report. You should assume the reader will not see the material in the appendix unless prompted to view it in the main body of the report. The appendix should be neatly formatted and easy for the reader to navigate. It is not included in the 6-page limit.
 
 See below the fold for detailed description of the grading criteria for each component of the report:
 
@@ -233,19 +232,8 @@ This is an assessment of the overall presentation and formatting of the written 
 Numerical results are displayed with a reasonable number of digits, and all visualizations are neatly formatted.
 All citations and links are properly formatted.
 If there is an appendix, it is reasonably organized and easy for the reader to find relevant information.
-All code, warnings, and messages are suppressed.
-The main body of the written report (not including the appendix) is no longer than 10 pages.
-
-### Code style + smell
-
-This is an assessment of the overall presentation and formatting of the written report.
-
-**Grading criteria:** The report neatly written and organized with clear section headers and appropriately sized figures with informative labels.
-Numerical results are displayed with a reasonable number of digits, and all visualizations are neatly formatted.
-All citations and links are properly formatted.
-If there is an appendix, it is reasonably organized and easy for the reader to find relevant information.
-All code, warnings, and messages are suppressed.
-The main body of the written report (not including the appendix) is no longer than 10 pages.
+**All code, warnings, and messages are suppressed.**
+The main body of the written report (not including the appendix) is no longer than 6 pages.
 
 :::
 
