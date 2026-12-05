@@ -94,6 +94,8 @@ website:
         contents:
           - href: exam/midterm-guide.qmd
             text: Midterm
+          - href: exam/final-guide.qmd
+            text: Final
             
   page-footer:
     right: 'This page is built with [Quarto](https://quarto.org/).'
