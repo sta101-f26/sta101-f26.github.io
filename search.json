@@ -18,7 +18,7 @@
     "href": "exam/final-guide-solns.html#visual-understanding",
     "title": "Final Study Guide Solutions",
     "section": "Visual understanding",
-    "text": "Visual understanding\n\nQuestion 2\n\nh\nd\nc\na\ng\ne\n\n\n\nQuestion 3\n\nb - symmetric, centered at zero;\nc - right-skewed, so mean is above the median;\nd - symmetric, centered at -3;\ne - right-skewed, so mean is above the median, but more spread than plot ii;\nf - symmetric, centered at 2;\na - left-skewed, so mean is below the median.\n\n\n\nQuestion 4\n\no\nc\nh\nj\na\nk\nb\nb\nb\n\n\n\nQuestion 5\n\n\\(b_1+b_4\\)\n\\(b_1+b_5\\)\n\\(b_1\\)\n\\(b_4\\)\n\\(b_4-b_5\\)\n\\(b_5\\)\n\\(b_0+b_2\\)\n\\(b_0+b_3\\)\n\\(b_0\\)\n\n\n\nQuestion 6\n\nc\na\nd\nb"
+    "text": "Visual understanding\n\nQuestion 2\n\nh\nd\nc\na\ng\ne\n\n\n\nQuestion 3\n\nb - symmetric, centered at zero;\nc - right-skewed, so mean is above the median;\nd - symmetric, centered at -3;\ne - right-skewed, so mean is above the median, but more spread than plot ii;\nf - symmetric, centered at 2;\na - left-skewed, so mean is below the median.\n\n\n\nQuestion 4\n\no\nc\nh\nj\na\nk\nb\nb\nb\n\n\n\nQuestion 5\n\n\\(b_1+b_4\\)\n\\(b_1+b_5\\)\n\\(b_1\\)\n\\(b_2\\)\n\\(b_2-b_3\\)\n\\(b_3\\)\n\\(b_0+b_2\\)\n\\(b_0+b_3\\)\n\\(b_0\\)\n\n\n\nQuestion 6\n\nc\na\nd\nb"
   },
   {
     "objectID": "exam/final-guide-solns.html#stat-doctor",
@@ -46,7 +46,7 @@
     "href": "exam/final-guide-solns.html#miscellaneous",
     "title": "Final Study Guide Solutions",
     "section": "Miscellaneous",
-    "text": "Miscellaneous\n\nb, d, e\nb\nb, d, e\nb\n\nA bootstrap sample will have the same number of rows as the original, and it can only include values that appeared in the original.\n\n\nIt’s the only one where you see all three things: the distribution concentrates (spread decreases), in one place, and looks more like a bell.\n\n0.0 (b), 0.023 (d), 0.15 (c), 0.5 (a)\nc\nd\nb"
+    "text": "Miscellaneous\n\nb, d, e\nb\nd\n\nA bootstrap sample will have the same number of rows as the original, and it can only include values that appeared in the original.\n\nc\n\nIt’s the only one where you see all three things: the distribution concentrates (spread decreases), in one place, and looks more like a bell.\n\n0.0 (b), 0.023 (d), 0.15 (c), 0.5 (a)\nc\nd\nb"
   },
   {
     "objectID": "exam/final-guide.html",
