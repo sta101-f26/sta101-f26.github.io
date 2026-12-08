@@ -157,4 +157,3 @@ $$
 29. Same model: `score ~ runtime + year`. Forward stepwise isn't guaranteed to find the best model, but here it does.
 29. Same model: `score ~ runtime + year`. Backward elimination isn't guaranteed to find the best model, but here it does.
 
-
