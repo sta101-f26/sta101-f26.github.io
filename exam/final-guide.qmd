@@ -2,6 +2,10 @@
 title: "Final Exam Study Guide"
 ---
 
+::: callout-note
+Answers are [here](/exam/final-guide-solns.html).
+:::
+
 ```{r}
 #| label: load-packages
 #| message: false
@@ -109,7 +113,7 @@ iqr_y <- -box_width/2 - 0.05
 annotations <- tibble(
   x = c(stats$min, stats$q1, stats$med, stats$q3, stats$q3 * 1.1, stats$max),
   y = c(0.1, 0.175, 0.175, 0.175, iqr_y, 0.1),
-  text = c("I", "II", "III", "IV", "V", "VI")
+  text = c("i", "ii", "iii", "iv", "v", "vi")
 )
 
 
@@ -396,17 +400,17 @@ arrows(-3, 0.95 * cepts[2] + slope * (-3), -3, 1.1 * cepts[3] + slope * (-3), lw
 
 #text(0.5, 1.5 + cepts[2] + slope * 0.5, "IV")
 
-text(-4, 0.5*cepts[1] + 0.5*cepts[2], "I")
-text(-2, 0.5*cepts[1] + 0.5*cepts[2], "II")
-text(-2, 0.5*cepts[1] + 0.5*cepts[3], "III")
+text(-4, 0.5*cepts[1] + 0.5*cepts[2], "i")
+text(-2, 0.5*cepts[1] + 0.5*cepts[2], "ii")
+text(-2, 0.5*cepts[1] + 0.5*cepts[3], "iii")
 
-text(0.5, 1.5 + cepts[2] + slope * 0.5, "IV")
-text(0.5, 1.5 + cepts[1] + slope * 0.5, "V")
-text(0.5, 1.5 + cepts[3] + slope * 0.5, "VI")
+text(0.5, 1.5 + cepts[2] + slope * 0.5, "iv")
+text(0.5, 1.5 + cepts[1] + slope * 0.5, "v")
+text(0.5, 1.5 + cepts[3] + slope * 0.5, "vi")
 
-text(7.5, cepts[2] + slope * 7 - 2, "VII")
-text(7.5, cepts[1] + slope * 7 - 2, "VIII")
-text(7.5, cepts[3] + slope * 7 - 2, "IX")
+text(7.5, cepts[2] + slope * 7 - 2, "vii")
+text(7.5, cepts[1] + slope * 7 - 2, "viii")
+text(7.5, cepts[3] + slope * 7 - 2, "ix")
 ```
 
 Match the labeled features of the plot to the correct quantity listed below:
@@ -583,18 +587,18 @@ arrows(-1, 0.95 * cepts[2] + slopes[2] * (-1), -1, 1.1 * cepts[3] + slopes[3] * 
 
 #q_no <- q_no + 9
 
-text(-5, 3 + cepts[1] + slopes[1] * (-5), "III")
-text(-5, -3 + cepts[2] + slopes[2] * (-5), "I")
-text(-5, -3 + cepts[3] + slopes[3] * (-5), "II")
+text(-5, 3 + cepts[1] + slopes[1] * (-5), "iii")
+text(-5, -3 + cepts[2] + slopes[2] * (-5), "i")
+text(-5, -3 + cepts[3] + slopes[3] * (-5), "ii")
 
-text(-3.5, (cepts[2] + cepts[3]) / 2, "IV")
+text(-3.5, (cepts[2] + cepts[3]) / 2, "iv")
 
-text(-1.75, (cepts[2] + cepts[3]) / 2, "V")
-text(-1.75, (cepts[1] + cepts[3]) / 2, "VI")
+text(-1.75, (cepts[2] + cepts[3]) / 2, "v")
+text(-1.75, (cepts[1] + cepts[3]) / 2, "vi")
 
-text(0.5, 2 + cepts[2] + slope * 0.5, "VII")
-text(0.5, 2 + cepts[3] + slope * 0.5, "VIII")
-text(0.5, 2 + cepts[1] + slope * 0.5, "IX")
+text(0.5, 2 + cepts[2] + slope * 0.5, "vii")
+text(0.5, 2 + cepts[3] + slope * 0.5, "viii")
+text(0.5, 2 + cepts[1] + slope * 0.5, "ix")
 
 ```
 
@@ -703,7 +707,7 @@ ggplot(email_roc, aes(x = 1 - specificity, y = sensitivity)) +
                     size = 5) + 
   annotate("text", x = c(0.0 + 0.1, 0.2, 0.35, 1.0), 
                    y = c(0.0, 0.5, 0.872, 1.0 - 0.1), 
-                   label = c("I", "II", "III", "IV"), 
+                   label = c("i", "ii", "iii", "iv"), 
                    size = 5) +
   geom_abline(lty = 3) +
   coord_equal() + 
@@ -1415,7 +1419,7 @@ q_no <- q_no + 1
 
 ### Question `{r} q_no` 
 
-In STA 199, you learned that in logistic regression the outcome is 0 or 1.
+You learned that in logistic regression the outcome is 0 or 1.
 For example, "win" or "loss" for the Duke Women's Basketball team in a given game.
 
 Imagine you're explaining this to a friend who asks:
