@@ -112,7 +112,7 @@ i. b
 21. b
 21. d
 21. a. A bootstrap sample will have the same number of rows as the original, and it can only include values that appeared in the original.
-21. c
+21. d
 21. c. It's the only one where you see all three things: the distribution concentrates (spread decreases), in one place, and looks more like a bell. 
 21. 0.0 (b), 0.023 (d), 0.15 (c), 0.5 (a)
 21. c
