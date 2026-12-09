@@ -46,7 +46,7 @@
     "href": "exam/final-guide-solns.html#miscellaneous",
     "title": "Final Study Guide Solutions",
     "section": "Miscellaneous",
-    "text": "Miscellaneous\n\nb, d, e\nb\nd\n\nA bootstrap sample will have the same number of rows as the original, and it can only include values that appeared in the original.\n\nc\n\nIt’s the only one where you see all three things: the distribution concentrates (spread decreases), in one place, and looks more like a bell.\n\n0.0 (b), 0.023 (d), 0.15 (c), 0.5 (a)\nc\nd\nb"
+    "text": "Miscellaneous\n\nb, d, e\nb\nd\n\nA bootstrap sample will have the same number of rows as the original, and it can only include values that appeared in the original.\n\nd\n\nIt’s the only one where you see all three things: the distribution concentrates (spread decreases), in one place, and looks more like a bell.\n\n0.0 (b), 0.023 (d), 0.15 (c), 0.5 (a)\nc\nd\nb"
   },
   {
     "objectID": "exam/final-guide.html",
